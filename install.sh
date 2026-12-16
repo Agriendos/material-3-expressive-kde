@@ -1,0 +1,115 @@
+#!/bin/bash
+# Install for this user: ./install.sh [app] [plasma] [gtk] [spring] [teams] [menufix]
+# With no arguments: app plasma gtk spring. Run again to update. Undo everything: ./uninstall.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+die() { echo "$*" >&2; exit 1; }
+STATE=~/.local/state/m3e-desktop/previous
+TEAMS=~/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux
+
+# Check everything before changing anything
+[ $# -gt 0 ] || set -- app plasma gtk spring
+[ "$EUID" -ne 0 ] || die "Run this as yourself, not root"
+need=(kreadconfig6 kwriteconfig6 python3)
+colours=
+for part in "$@"; do
+    case $part in
+        app) need+=(union-styletool); colours=1
+             [ -e /usr/share/union/styles/breeze/contents/css/style.css ] || die "app: Union's Breeze style is not in /usr/share/union" ;;
+        plasma) need+=(plasma-apply-desktoptheme) ;;
+        gtk) colours=1 ;;
+        spring) ;;
+        teams) colours=1
+             [ -d "$TEAMS" ] || die "teams: start Teams for Linux (Flatpak) once first" ;;
+        menufix) need+=(cmake c++ systemctl)
+             [ -d /usr/share/union ] || die "menufix: Union is not installed"
+             [ -x /usr/bin/plasmashell ] || die "menufix: /usr/bin/plasmashell not found" ;;
+        *) die "Unknown part: $part. Choose from: app plasma gtk spring teams menufix" ;;
+    esac
+done
+for cmd in "${need[@]}"; do command -v "$cmd" >/dev/null || die "Missing command: $cmd"; done
+python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || die "Python 3.12 or newer is needed"
+[ -z "$colours" ] || [ -e "/tmp/kde-material-you-colors-$(id -un).json" ] || die "Start kde-material-you-colors first: the colours come from it"
+
+# Full copies of every settings file this may change. uninstall.sh doesn't need them: they are a safety net
+BACKUP=~/.local/share/m3e-desktop/backups/$(date +%Y-%m-%d-%H%M%S-%N)
+mkdir -p "$BACKUP"; chmod 700 "$BACKUP"  # the Teams config can hold private settings
+for file in .config/{kdeglobals,kwinrc,plasmarc} .config/gtk-{3,4}.0/gtk.css "${TEAMS#"$HOME"/}/config.json"; do
+    if [ -e ~/"$file" ]; then (cd ~ && cp -L --preserve=mode,timestamps --parents "$file" "$BACKUP/"); fi
+done
+echo "Settings files backed up to $BACKUP"
+
+set_key() {  # file group key value: remember the old value once, for uninstall.sh
+    local old
+    old=$(kreadconfig6 --file "$1" --group "$2" --key "$3" --default '<unset>')
+    mkdir -p "${STATE%/*}"; touch "$STATE"
+    grep -qF "$1|$2|$3|" "$STATE" || echo "$1|$2|$3|$4|$old" >> "$STATE"
+    kwriteconfig6 --file "$1" --group "$2" --key "$3" "$4"
+}
+add_import() {  # KDE owns gtk.css and only appends its own import, so ours can live beside it
+    grep -qF "$2" "$1" 2>/dev/null || printf '\n%s\n' "$2" >> "$1"
+}
+
+for part in "$@"; do
+    case $part in
+        app)
+            if [ -d ~/.local/share/union/styles/m3e ]; then
+                union-styletool update --force "$PWD/union-style/m3e"
+            else
+                union-styletool install "$PWD/union-style/m3e"
+            fi
+            set_key kdeglobals ColorEffects:Inactive ChangeSelectionColor false
+            set_key kdeglobals KDE unionStyle m3e
+            set_key kdeglobals KDE widgetStyle Union ;;
+        plasma)
+            python3 plasma-style/build.py ~/.local/share/plasma/desktoptheme/m3e
+            set_key plasmarc Theme name m3e
+            plasma-apply-desktoptheme default >/dev/null  # switching away and back makes Plasma reload it
+            plasma-apply-desktoptheme m3e ;;
+        gtk)
+            mkdir -p ~/.config/gtk-3.0 ~/.config/gtk-4.0
+            install -m 644 gtk-style/m3e.css ~/.config/gtk-3.0/
+            install -m 644 gtk-style/m3e.css gtk-style/m3e-gtk4.css ~/.config/gtk-4.0/
+            # Not loaded until the colours exist: see below
+            ;;
+        spring)
+            mkdir -p ~/.local/share/kwin/effects
+            cp -r kwin-effect/m3e_spring ~/.local/share/kwin/effects/
+            for effect in scale glide fade; do set_key kwinrc Plugins "${effect}Enabled" false; done  # only one may run
+            set_key kwinrc Plugins m3e_springEnabled true ;;
+        teams)
+            mkdir -p "$TEAMS/themes/m3e"
+            install -m 644 teams-theme/theme.json teams-theme/base.css "$TEAMS/themes/m3e/"
+            if [ -e "$TEAMS/config.json" ]; then
+                echo "Teams: choose Settings > Theme > Material 3 Expressive"
+            else
+                echo '{ "appearance": { "cssName": "custom:m3e", "followSystemTheme": true } }' > "$TEAMS/config.json"
+            fi ;;
+        menufix)
+            build=$(mktemp -d); trap 'rm -rf "$build"' EXIT
+            cmake -S menu-fix -B "$build" -DCMAKE_BUILD_TYPE=Release >/dev/null
+            cmake --build "$build"
+            install -D "$build/libmenufix.so" ~/.local/lib/m3e-qt-plugins/styles/menufix.so
+            install -Dm 644 menu-fix/plasmashell.conf ~/.config/systemd/user/plasma-plasmashell.service.d/menufix.conf
+            systemctl --user daemon-reload ;;
+    esac
+done
+
+if [ -n "$colours" ]; then
+    install -Dm 755 union-style/m3e-roles ~/.local/bin/m3e-roles
+    ~/.local/bin/m3e-roles || echo "The colours could not be written (see above). Fix that, then run this again." >&2
+fi
+if [ -e ~/.config/gtk-3.0/m3e-roles.css ]; then
+    add_import ~/.config/gtk-3.0/gtk.css "@import 'm3e.css';"
+    add_import ~/.config/gtk-4.0/gtk.css "@import 'm3e-gtk4.css';"
+fi
+
+echo; echo "Installed: $*"
+if [ -n "$colours" ]; then
+    cat <<END
+So the colours follow your wallpaper, set the "on change hook" of kde-material-you-colors to:
+   $HOME/.local/bin/m3e-roles
+   If you already have a hook, join them with " & ". Don't use ";".
+END
+fi
+echo "Log out and back in to see everything."

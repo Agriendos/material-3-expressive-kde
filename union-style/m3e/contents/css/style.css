@@ -1,0 +1,4 @@
+/* Breeze supplies every rule; overrides.css only changes the M3E parts. */
+@import "/usr/share/union/styles/breeze/contents/css/style.css";
+@import "roles.css";
+@import "overrides.css";

@@ -1,0 +1,9 @@
+/* Material's default dark colours. m3e-roles replaces this file once installed. */
+:root {
+    --m3-secondary-container: #4a4458;
+    --m3-on-secondary-container: #e8def8;
+    --m3-on-secondary: #332d41;
+    --m3-outline-variant: #49454f;
+    --m3-inverse-surface: #e6e0e9;
+    --m3-inverse-on-surface: #322f35;
+}

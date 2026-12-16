@@ -1,0 +1,43 @@
+/* GTK 4 only: GTK 3 can't parse or doesn't need these. */
+@import 'm3e.css';
+
+/* libadwaita apps ignore KDE's colours unless its own names are set */
+@define-color window_bg_color @theme_bg_color_breeze;
+@define-color window_fg_color @m3_on_surface;
+@define-color view_bg_color @theme_base_color_breeze;
+@define-color view_fg_color @m3_on_surface;
+@define-color headerbar_bg_color @theme_bg_color_breeze;
+@define-color headerbar_fg_color @m3_on_surface;
+@define-color headerbar_backdrop_color @theme_bg_color_breeze;
+@define-color sidebar_bg_color @theme_bg_color_breeze;
+@define-color sidebar_fg_color @m3_on_surface;
+@define-color sidebar_backdrop_color @theme_bg_color_breeze;
+@define-color secondary_sidebar_bg_color @theme_bg_color_breeze;
+@define-color secondary_sidebar_fg_color @m3_on_surface;
+@define-color card_bg_color @m3_surface_container_highest;
+@define-color card_fg_color @m3_on_surface;
+@define-color dialog_bg_color @theme_button_background_normal_breeze;
+@define-color dialog_fg_color @m3_on_surface;
+@define-color popover_bg_color @theme_button_background_normal_breeze;
+@define-color popover_fg_color @m3_on_surface;
+@define-color accent_color @m3_primary;
+@define-color accent_bg_color @m3_primary;
+@define-color accent_fg_color @m3_on_primary;
+
+button:focus-visible {
+    outline: 2px solid @m3_secondary;
+    outline-offset: -2px;
+}
+
+/* libadwaita's split button and spin row are built from parts */
+splitbutton > button:not(.minimize):not(.maximize):not(.close) {
+    border-radius: 16px 0 0 16px;
+}
+splitbutton > menubutton > button:not(.minimize):not(.maximize):not(.close) {
+    border-radius: 0 16px 16px 0;
+}
+row.spin spinbutton:not(.vertical) {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}

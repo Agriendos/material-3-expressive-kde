@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.22)
+project(menufix CXX)
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_CXX_STANDARD 20)
+find_package(Qt6 REQUIRED COMPONENTS Widgets)
+add_library(menufix MODULE menufix.cpp)
+target_link_libraries(menufix Qt6::Widgets)

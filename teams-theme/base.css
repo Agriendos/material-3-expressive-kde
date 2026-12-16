@@ -1,0 +1,313 @@
+/*
+ * Material 3 Expressive for Teams for Linux. m3e-roles puts the --m3-* colours
+ * above this and writes the result to theme.css; restart Teams to load it.
+ * Mostly sets Fluent's own variables, which change less often than Teams' layout.
+ */
+.fui-FluentProvider,
+.ui-dialog__overlay, /* Teams' older dialogs open outside the provider */
+html[class*="fui-"] { /* the Calendar is an Outlook page with its theme on <html> */
+    /* Content is surface and everything round it surface-container, as in KDE */
+    --colorNeutralBackground1: var(--m3-surface) !important;
+    --colorNeutralBackground1Hover: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground1Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground1Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground2: var(--m3-surface-container) !important;
+    --colorNeutralBackground2Hover: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground2Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground2Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground3: var(--m3-surface-container) !important;
+    --colorNeutralBackground3Hover: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground3Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground3Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground4: var(--m3-surface-container) !important;
+    --colorNeutralBackground4Hover: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground4Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground4Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground5: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground5Hover: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground5Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground5Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground6: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground7: var(--m3-surface-container) !important;
+    --colorNeutralBackground7Hover: var(--m3-surface-container-high) !important;
+    --colorNeutralBackground7Pressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground7Selected: var(--m3-surface-container-highest) !important;
+    --colorNeutralBackground8: var(--m3-surface-container) !important;
+    --colorNeutralCardBackground: var(--m3-surface-container) !important;
+    --colorNeutralCardBackgroundHover: var(--m3-surface-container-high) !important;
+    --colorNeutralCardBackgroundPressed: var(--m3-surface-container-highest) !important;
+    --colorNeutralCardBackgroundSelected: var(--m3-surface-container-highest) !important;
+
+    /* State layers: hover 8%, press 10%, selected secondary-container */
+    --colorSubtleBackgroundHover: color-mix(in srgb, var(--m3-on-surface) 8%, transparent) !important;
+    --colorSubtleBackgroundPressed: color-mix(in srgb, var(--m3-on-surface) 10%, transparent) !important;
+    --colorSubtleBackgroundSelected: var(--m3-secondary-container) !important;
+
+    --colorNeutralForeground1: var(--m3-on-surface) !important;
+    --colorNeutralForeground1Hover: var(--m3-on-surface) !important;
+    --colorNeutralForeground1Pressed: var(--m3-on-surface) !important;
+    --colorNeutralForeground1Selected: var(--m3-on-surface) !important;
+    --colorNeutralForeground2: var(--m3-on-surface-variant) !important;
+    --colorNeutralForeground2Hover: var(--m3-on-surface) !important;
+    --colorNeutralForeground2Pressed: var(--m3-on-surface) !important;
+    --colorNeutralForeground2Selected: var(--m3-on-surface) !important;
+    --colorNeutralForeground2BrandHover: var(--m3-primary) !important;
+    --colorNeutralForeground2BrandPressed: var(--m3-primary) !important;
+    --colorNeutralForeground2BrandSelected: var(--m3-primary) !important;
+    --colorNeutralForeground3: var(--m3-on-surface-variant) !important;
+    --colorNeutralForeground3Hover: var(--m3-on-surface) !important;
+    --colorNeutralForeground3Pressed: var(--m3-on-surface) !important;
+    --colorNeutralForeground3Selected: var(--m3-on-surface) !important;
+    --colorNeutralForeground3BrandHover: var(--m3-primary) !important;
+    --colorNeutralForeground3BrandPressed: var(--m3-primary) !important;
+    --colorNeutralForeground3BrandSelected: var(--m3-primary) !important;
+    --colorNeutralForeground4: var(--m3-on-surface-variant) !important;
+    --colorNeutralForeground5: var(--m3-on-surface-variant) !important;
+    --colorNeutralForeground5Hover: var(--m3-on-surface) !important;
+    --colorNeutralForeground5Pressed: var(--m3-on-surface) !important;
+    --colorNeutralForeground5Selected: var(--m3-on-surface) !important;
+    --colorNeutralForegroundDisabled: color-mix(in srgb, var(--m3-on-surface) 38%, transparent) !important;
+    --colorNeutralBackgroundDisabled: color-mix(in srgb, var(--m3-on-surface) 10%, transparent) !important;
+    --colorNeutralStrokeDisabled: color-mix(in srgb, var(--m3-on-surface) 12%, transparent) !important;
+
+    --colorNeutralStroke1: var(--m3-outline-variant) !important;
+    --colorNeutralStroke1Hover: var(--m3-outline) !important;
+    --colorNeutralStroke1Pressed: var(--m3-outline) !important;
+    --colorNeutralStroke1Selected: var(--m3-outline) !important;
+    --colorNeutralStroke2: var(--m3-outline-variant) !important;
+    --colorNeutralStroke3: var(--m3-outline-variant) !important;
+    --colorNeutralStrokeSubtle: var(--m3-outline-variant) !important;
+    --colorNeutralStrokeAccessibleSelected: var(--m3-primary) !important;
+    --colorNeutralStrokeAccessible: var(--m3-outline) !important;
+    --colorNeutralStrokeAccessibleHover: var(--m3-on-surface-variant) !important;
+    --colorNeutralStrokeAccessiblePressed: var(--m3-on-surface-variant) !important;
+    --colorStrokeFocus1: var(--m3-surface) !important;
+    --colorStrokeFocus2: var(--m3-secondary) !important;
+
+    --colorBrandBackground: var(--m3-primary) !important;
+    --colorBrandBackgroundHover: color-mix(in srgb, var(--m3-primary), var(--m3-on-primary) 8%) !important;
+    --colorBrandBackgroundPressed: color-mix(in srgb, var(--m3-primary), var(--m3-on-primary) 10%) !important;
+    --colorBrandBackgroundSelected: var(--m3-primary) !important;
+    --colorNeutralForegroundOnBrand: var(--m3-on-primary) !important;
+    --colorBrandBackground2: var(--m3-secondary-container) !important;
+    --colorBrandBackground2Hover: color-mix(in srgb, var(--m3-secondary-container), var(--m3-on-secondary-container) 8%) !important;
+    --colorBrandBackground2Pressed: color-mix(in srgb, var(--m3-secondary-container), var(--m3-on-secondary-container) 10%) !important;
+    --colorBrandForeground1: var(--m3-primary) !important;
+    --colorBrandForeground2: var(--m3-on-secondary-container) !important;
+    --colorBrandForeground2Hover: var(--m3-on-secondary-container) !important;
+    --colorBrandForeground2Pressed: var(--m3-on-secondary-container) !important;
+    --colorBrandForegroundLink: var(--m3-primary) !important;
+    --colorBrandForegroundLinkHover: var(--m3-primary) !important;
+    --colorBrandForegroundLinkPressed: var(--m3-primary) !important;
+    --colorBrandForegroundLinkSelected: var(--m3-primary) !important;
+    --colorBrandStroke1: var(--m3-primary) !important;
+    --colorBrandStroke2: var(--m3-outline-variant) !important;
+    --colorCompoundBrandForeground1: var(--m3-primary) !important;
+    --colorCompoundBrandForeground1Hover: var(--m3-primary) !important;
+    --colorCompoundBrandForeground1Pressed: var(--m3-primary) !important;
+    --colorCompoundBrandBackground: var(--m3-primary) !important;
+    --colorCompoundBrandBackgroundHover: var(--m3-primary) !important;
+    --colorCompoundBrandBackgroundPressed: var(--m3-primary) !important;
+    --colorCompoundBrandStroke: var(--m3-primary) !important;
+    --colorCompoundBrandStrokeHover: var(--m3-primary) !important;
+    --colorCompoundBrandStrokePressed: var(--m3-primary) !important;
+
+    --borderRadiusSmall: 4px !important;
+    --borderRadiusMedium: 12px !important;
+    --borderRadiusLarge: 16px !important;
+    --borderRadiusXLarge: 20px !important;
+}
+
+/* Setting the variable, not border-radius, keeps joined corners and field underlines right */
+.fui-Button,
+.fui-ToggleButton,
+.fui-MenuButton,
+.fui-Input,
+.fui-SearchBox,
+.fui-Select,
+.fui-Combobox,
+.fui-Dropdown {
+    --borderRadiusMedium: 16px;
+}
+.fui-Checkbox {
+    --borderRadiusSmall: 2px;
+}
+
+/* Pop-ups sit on surface-container-high */
+.fui-MenuPopover,
+.fui-PopoverSurface,
+.fui-DialogSurface {
+    --colorNeutralBackground1: var(--m3-surface-container-high);
+    --colorNeutralBackground1Hover: var(--m3-surface-container-highest);
+}
+.fui-DialogSurface {
+    --borderRadiusXLarge: 28px;
+}
+
+/* Older dialogs, such as "Invite people to join you" in a meeting, have fixed colours and fonts */
+.ui-dialog__overlay {
+    background-color: rgb(0 0 0 / 50%) !important;
+}
+.ui-dialog {
+    --colorNeutralBackground1: var(--m3-surface-container-high);
+    --colorNeutralBackground1Hover: var(--m3-surface-container-highest);
+    border-radius: 28px !important;
+    background-color: var(--m3-surface-container-high) !important;
+    color: var(--m3-on-surface) !important;
+}
+.ui-dialog,
+.ui-dialog__header,
+.ui-dialog__content {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif !important;
+}
+.ui-dialog__header,
+.ui-dialog__headerAction {
+    color: var(--m3-on-surface) !important;
+}
+
+/*
+ * Teams' own variables: page, chat list and chat header. Found with probe.js.
+ * Set on every element because Teams may define them below the Fluent provider.
+ */
+* {
+    --themeBackgroundColor: var(--m3-surface-container) !important;
+    --colorDefaultBackground7: var(--m3-surface-container) !important;
+    --backgroundCanvas: var(--m3-surface-container) !important;
+
+    /* Outlook's older Fluent 8 names, used by the Calendar grid */
+    --neutralPrimarySurface: var(--m3-surface-container) !important;
+    --neutralSecondarySurface: var(--m3-surface) !important;
+    --white: var(--m3-surface) !important;
+    --neutralLighterAlt: var(--m3-surface) !important;
+    --neutralLighter: var(--m3-surface-container-high) !important;
+    --neutralLight: var(--m3-surface-container-highest) !important;
+    --neutralQuaternaryAlt: var(--m3-surface-container-highest) !important;
+    --neutralQuaternary: var(--m3-outline-variant) !important;
+    --neutralTertiaryAlt: var(--m3-outline-variant) !important;
+    --neutralTertiary: var(--m3-outline) !important;
+    --neutralSecondaryAlt: var(--m3-on-surface-variant) !important;
+    --neutralSecondary: var(--m3-on-surface-variant) !important;
+    --neutralPrimaryAlt: var(--m3-on-surface) !important;
+    --neutralPrimary: var(--m3-on-surface) !important;
+    --neutralDark: var(--m3-on-surface) !important;
+    --black: var(--m3-on-surface) !important;
+    --themePrimary: var(--m3-primary) !important;
+    --themeSecondary: var(--m3-primary) !important;
+    --themeDarkAlt: var(--m3-primary) !important;
+    --themeDark: var(--m3-primary) !important;
+    --themeDarker: var(--m3-primary) !important;
+    --themeTertiary: var(--m3-secondary) !important;
+    --themeLight: var(--m3-secondary-container) !important;
+    --themeLighter: var(--m3-secondary-container) !important;
+    --themeLighterAlt: var(--m3-secondary-container) !important;
+
+    scrollbar-color: var(--m3-outline-variant) transparent;
+}
+
+/* ---- Teams' own layout. Likeliest part to need fixing after a Teams update. ---- */
+
+/* Title bar and app rail match the chat list; messages sit on the darker surface */
+[data-tid="app-layout-area--title-bar"],
+[data-tid="app-layout-area--nav"] {
+    --colorNeutralBackground5: var(--m3-surface-container);
+}
+[data-tid="app-layout-area--main"] {
+    --colorNeutralBackground2: var(--m3-surface);
+    --colorNeutralBackground3: var(--m3-surface);
+}
+
+/* Search bar: filled, full shape */
+[data-tid="titlebar-main-slot-main-window"] [role="none"]:not([role="none"] [role="none"]),
+[data-tid="titlebar-main-slot-main-window"] [role="search"] {
+    border-color: transparent !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+}
+[data-tid="titlebar-main-slot-main-window"] [role="none"]:not([role="none"] [role="none"]) {
+    background-color: var(--m3-surface-container-highest) !important;
+}
+
+/* Filter chips: 8px corners, secondary-container when on */
+[data-tid="app-layout-area--mid-nav"] .fui-Overflow .fui-ToggleButton {
+    border-radius: 8px !important;
+}
+[data-tid="app-layout-area--mid-nav"] .fui-Overflow .fui-ToggleButton[aria-pressed="true"] {
+    border-color: transparent !important;
+    background-color: var(--m3-secondary-container) !important;
+    color: var(--m3-on-secondary-container) !important;
+}
+
+/* Chat list: full-shape rows, secondary-container when selected */
+[data-tid="app-layout-area--mid-nav"] .fui-TreeItemLayout {
+    --colorNeutralBackground4Selected: var(--m3-secondary-container);
+    border-radius: 16px !important;
+}
+
+/* Bubbles. Joined corners in a run of messages stay square because only the variable changes */
+.fui-ChatMessage__body,
+.fui-ChatMyMessage__body {
+    --borderRadiusLarge: 20px;
+}
+.fui-ChatMessage__body {
+    --colorNeutralBackground1: var(--m3-surface-container-high);
+    --colorNeutralBackground3: var(--m3-surface-container);
+}
+.fui-ChatMyMessage__body {
+    --colorBrandBackground2: var(--m3-secondary-container);
+}
+.fui-ChatMessage__body .fui-Image,
+.fui-ChatMyMessage__body .fui-Image {
+    --borderRadiusLarge: 12px;
+}
+
+/* Notices, such as "outside your org" and "Replying to external participants": calm but visible */
+[data-tid="message-pane-layout"] > .ui-alert,
+[data-tid="chat-pane-compose-message-footer"] > .ui-alert {
+    border-color: transparent !important;
+    background-color: var(--m3-surface-container-high) !important;
+    color: var(--m3-on-surface-variant) !important;
+}
+[data-tid="chat-title"] .fui-Badge {
+    border-radius: 8px;
+}
+
+/* Message box: one filled, rounded container, joined to the notice on top if there is one */
+[data-tid="chat-pane-compose-message-footer"] {
+    --colorNeutralBackground1: var(--m3-surface-container-highest);
+}
+[data-tid="chat-pane-compose-message-footer"] :has([data-tid="ckeditor"]):has([data-tid="simplified-formatting-toolbar"]) {
+    border-radius: 24px !important;
+}
+[data-tid="chat-pane-compose-message-footer"]:has(> .ui-alert) :has([data-tid="ckeditor"]):has([data-tid="simplified-formatting-toolbar"]) {
+    border-radius: 0 0 24px 24px !important;
+}
+[data-tid="chat-pane-compose-message-footer"] > .ui-alert {
+    padding-left: 16px !important;
+    border-radius: 24px 24px 0 0 !important;
+}
+[data-tid="chat-pane-compose-message-footer"] [data-tid="ckeditor"] {
+    background-color: transparent !important;
+}
+[data-tid="chat-pane-compose-message-footer"] .ui-toolbar__item {
+    border-radius: 16px !important;
+}
+[data-tid="newMessageCommands-send"] {
+    background-color: var(--m3-primary) !important;
+    color: var(--m3-on-primary) !important;
+}
+[data-tid="newMessageCommands-send"]:disabled,
+[data-tid="newMessageCommands-send"][aria-disabled="true"] {
+    background-color: color-mix(in srgb, var(--m3-on-surface) 10%, transparent) !important;
+    color: color-mix(in srgb, var(--m3-on-surface) 38%, transparent) !important;
+}
+
+/* Expressive buttons: corners tighten when pressed and spring back */
+.fui-Button:active {
+    --borderRadiusMedium: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .fui-Button {
+        transition: background-color 150ms, color 150ms, border-color 150ms,
+            border-radius 350ms cubic-bezier(0.42, 1.67, 0.21, 0.9) !important;
+    }
+}

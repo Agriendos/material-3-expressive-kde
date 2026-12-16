@@ -1,0 +1,82 @@
+# Material 3 Expressive for KDE Plasma
+
+Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colours follow your wallpaper, in dark and light.
+
+![Buttons, fields, sliders and tabs](previews/widgets.png)
+![Application launcher](previews/launcher.png)
+
+**Early days:** so far it has only been used on one Fedora 45 laptop (Plasma 6.8.4, Wayland).
+
+## What's in it
+
+| Part | What it does | Installed by default |
+|---|---|---|
+| `app` | Style for Qt 6 and KDE apps, built on KDE's Union style engine | Yes |
+| `plasma` | Panel, launcher, pop-ups and sliders | Yes |
+| `gtk` | GTK 3, GTK 4 and libadwaita apps | Yes |
+| `spring` | Windows spring open | Yes |
+| `teams` | Theme for Teams for Linux (Flatpak). A Teams update may break parts of it | No |
+| `menufix` | Stops two-line rows in panel menus being cut off, a Union bug. Compiled on your machine | No |
+
+## Requirements
+
+- Plasma 6
+- For `app` and `menufix`: **Union**, KDE's new style engine (package `plasma-union` on Fedora). Only tried with 6.8
+- [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors), running: it makes the colours for `app`, `gtk` and `teams`
+- Python 3.12 or newer
+- For `gtk`: KDE's GTK settings (`kde-gtk-config`), which most Plasma desktops have
+- For `menufix`: CMake, a C++ compiler and the Qt 6 development files (`qt6-qtbase-devel` on Fedora)
+
+## Install
+
+```sh
+./install.sh                    # the default parts
+./install.sh app plasma         # or choose parts
+```
+
+No Union in your distro, as on Ubuntu 26.10 and older? Leave out the app style:
+
+```sh
+./install.sh plasma gtk spring
+```
+
+Then follow what it prints: set the colour hook, and log out and back in. To update, run it again.
+
+It installs for your user only and doesn't need root.
+
+## Uninstall
+
+```sh
+./uninstall.sh
+```
+
+This removes every part and puts back the app style, Plasma style and window animation you had before. Settings you changed since are left alone. Then take `m3e-roles` out of the colour hook.
+
+### Full backup
+
+Each install first copies every settings file it may change to `~/.local/share/m3e-desktop/backups/<date and time>/`. You normally won't need them. Pick the folder from before you **first** installed, usually the oldest: later ones already contain this theme's settings. To go back to those exact files, run `./uninstall.sh`, then:
+
+```sh
+cp -r ~/.local/share/m3e-desktop/backups/<date and time>/. ~/
+```
+
+This also undoes any other changes made to those files since. Log out and back in afterwards. Uninstalling keeps the backups.
+
+## Known limits
+
+- Qt 5 and Electron apps can't use these styles.
+- Open apps keep their old colours until you reopen them.
+- Flatpak KDE apps can't see the style unless you let them:
+  `flatpak override --user --filesystem=xdg-data/union:ro --env=XDG_DATA_DIRS=/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:$HOME/.local/share <app>`
+- After a big Qt update, run `./install.sh menufix` again if two-line menu rows are cut off.
+- Buttons in Plasma's own pop-ups have 8px corners, not pills, because Plasma draws its checkboxes with the same frame.
+
+## Changing it
+
+- App style: `union-style/m3e/contents/css/overrides.css`
+- Plasma style: `plasma-style/build.py`
+- `./test.sh` installs and uninstalls everything in a throwaway home folder, without touching your desktop. It needs the `menufix` requirements too.
+
+## Licence
+
+BSD-2-Clause, except the window effect, which is GPL-2.0-or-later. See [LICENSE.md](LICENSE.md).

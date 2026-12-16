@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "KWin/Effect",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Vlad Zahorodnii (stock scale effect)"
+            }
+        ],
+        "Category": "Window Open/Close Animation",
+        "Description": "Windows spring open and shrink away when closed",
+        "EnabledByDefault": false,
+        "Icon": "preferences-system-windows-effect-scale",
+        "Id": "m3e_spring",
+        "License": "GPL-2.0-or-later",
+        "Name": "Spring (Material 3 Expressive)"
+    },
+    "X-KDE-Ordering": 60,
+    "X-KWin-Exclusive-Category": "toplevel-open-close-animation",
+    "X-Plasma-API": "javascript"
+}

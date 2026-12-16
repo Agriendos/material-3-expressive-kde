@@ -1,0 +1,341 @@
+/*
+ * Material 3 Expressive shapes for GTK 3 and 4, on top of Breeze or libadwaita.
+ * Sizes and colour roles match union-style/m3e. Loaded from ~/.config/gtk-N.0/gtk.css.
+ * User CSS beats every theme rule whatever its specificity, so broad rules are
+ * followed by the exceptions the theme would normally make.
+ */
+@import 'm3e-roles.css';
+
+/*
+ * Filled tonal button: full shape, 8px when pressed, 12px when on.
+ * minimize/maximize/close are the window buttons, which keep the theme's look.
+ */
+button:not(.minimize):not(.maximize):not(.close) {
+    border-radius: 16px;
+}
+button:not(.minimize):not(.maximize):not(.close):checked {
+    border-radius: 12px;
+}
+button:not(.minimize):not(.maximize):not(.close):active {
+    border-radius: 8px;
+}
+
+button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color) {
+    border-color: transparent;
+    box-shadow: none;
+    background: @m3_secondary_container;
+    color: @m3_on_secondary_container;
+}
+button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):hover {
+    background: mix(@m3_secondary_container, @m3_on_secondary_container, 0.08);
+}
+button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):active {
+    background: mix(@m3_secondary_container, @m3_on_secondary_container, 0.1);
+}
+button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):checked {
+    background: @m3_secondary;
+    color: @m3_on_secondary;
+}
+button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):disabled {
+    background: alpha(@m3_on_surface, 0.1);
+    color: alpha(@m3_on_surface, 0.38);
+}
+
+button.text-button:not(.pill) {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+button.destructive-action {
+    border-color: transparent;
+}
+
+/* Filled button: the dialog's default action */
+button.suggested-action {
+    border-color: transparent;
+    box-shadow: none;
+    background: @m3_primary;
+    color: @m3_on_primary;
+}
+button.suggested-action:hover {
+    background: mix(@m3_primary, @m3_on_primary, 0.08);
+}
+button.suggested-action:active {
+    background: mix(@m3_primary, @m3_on_primary, 0.1);
+}
+button.suggested-action:disabled {
+    background: alpha(@m3_on_surface, 0.1);
+    color: alpha(@m3_on_surface, 0.38);
+}
+
+/* Icon buttons in title bars have no container */
+headerbar button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color) {
+    background: transparent;
+    color: @m3_on_surface_variant;
+}
+headerbar button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):hover {
+    background: alpha(@m3_on_surface_variant, 0.08);
+}
+headerbar button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):active {
+    background: alpha(@m3_on_surface_variant, 0.1);
+}
+headerbar button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):checked {
+    background: @m3_secondary_container;
+    color: @m3_on_secondary_container;
+}
+headerbar button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):disabled {
+    background: transparent;
+    color: alpha(@m3_on_surface, 0.38);
+}
+
+/* Table column headers are buttons too, but should look like plain headers */
+treeview header button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color),
+columnview header button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color) {
+    border-radius: 0;
+    background: transparent;
+    color: @m3_on_surface_variant;
+}
+treeview header button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):hover,
+columnview header button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):hover {
+    background: alpha(@m3_on_surface, 0.08);
+}
+
+/* Fields: search bar look, filled and fully rounded */
+entry,
+spinbutton:not(.vertical) {
+    border: 1px solid @m3_outline_variant;
+    border-radius: 16px;
+    background: @m3_surface_container_highest;
+    color: @m3_on_surface;
+}
+entry {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+entry:focus,
+spinbutton:focus:not(.vertical) {
+    border-color: @m3_primary;
+    box-shadow: inset 0 0 0 1px @m3_primary;
+}
+entry:disabled,
+spinbutton:disabled:not(.vertical) {
+    border-color: alpha(@m3_on_surface, 0.12);
+    background: transparent;
+    color: alpha(@m3_on_surface, 0.38);
+}
+
+/* The parts of a spin button sit inside its frame */
+spinbutton:not(.vertical) entry,
+spinbutton:not(.vertical) text {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+spinbutton:not(.vertical) button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color) {
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: @m3_on_surface_variant;
+}
+spinbutton:not(.vertical) button:last-child:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color) {
+    border-radius: 0 15px 15px 0;
+}
+spinbutton:not(.vertical) button:not(.minimize):not(.maximize):not(.close):not(.flat):not(.suggested-action):not(.destructive-action):not(.osd):not(.color):hover {
+    background: alpha(@m3_on_surface_variant, 0.08);
+}
+
+/* Joined groups are round only at their ends */
+.linked:not(.vertical) > button:not(:first-child):not(:last-child):not(.minimize):not(.maximize):not(.close),
+.linked:not(.vertical) > entry:not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+.linked:not(.vertical) > button:first-child:not(:last-child):not(.minimize):not(.maximize):not(.close),
+.linked:not(.vertical) > entry:first-child:not(:last-child) {
+    border-radius: 16px 0 0 16px;
+}
+.linked:not(.vertical) > button:last-child:not(:first-child):not(.minimize):not(.maximize):not(.close),
+.linked:not(.vertical) > entry:last-child:not(:first-child) {
+    border-radius: 0 16px 16px 0;
+}
+.linked.vertical > button:not(:first-child):not(:last-child):not(.minimize):not(.maximize):not(.close),
+.linked.vertical > entry:not(:first-child):not(:last-child) {
+    border-radius: 0;
+}
+.linked.vertical > button:first-child:not(:last-child):not(.minimize):not(.maximize):not(.close),
+.linked.vertical > entry:first-child:not(:last-child) {
+    border-radius: 16px 16px 0 0;
+}
+.linked.vertical > button:last-child:not(:first-child):not(.minimize):not(.maximize):not(.close),
+.linked.vertical > entry:last-child:not(:first-child) {
+    border-radius: 0 0 16px 16px;
+}
+
+/* Checkbox: 18px, 2px corners and outline. Radio button: 18px */
+check,
+radio {
+    min-width: 14px;
+    min-height: 14px;
+    padding: 0;
+    border: 2px solid @m3_on_surface_variant;
+    box-shadow: none;
+    background: transparent;
+}
+check {
+    border-radius: 2px;
+}
+radio {
+    border-radius: 9px;
+}
+check:checked,
+check:indeterminate {
+    border-color: @m3_primary;
+    background: @m3_primary;
+    color: @m3_on_primary;
+    -gtk-icon-palette: fg @m3_on_primary;
+}
+radio:checked,
+radio:indeterminate {
+    border-color: @m3_primary;
+    background: transparent;
+    color: @m3_primary;
+    -gtk-icon-palette: fg @m3_primary;
+}
+check:disabled,
+radio:disabled {
+    border-color: alpha(@m3_on_surface, 0.38);
+}
+check:checked:disabled,
+check:indeterminate:disabled {
+    border-color: transparent;
+    background: alpha(@m3_on_surface, 0.38);
+}
+
+/* Switch: 20px high, with a handle that grows when on */
+switch {
+    padding: 0;
+    border: 1px solid @m3_outline;
+    border-radius: 10px;
+    box-shadow: none;
+    background: @m3_surface_container_highest;
+    color: transparent;
+}
+switch:checked {
+    border-color: @m3_primary;
+    background: @m3_primary;
+}
+switch slider {
+    min-width: 10px;
+    min-height: 10px;
+    margin: 4px;
+    border: none;
+    border-radius: 7px;
+    box-shadow: none;
+    background: @m3_outline;
+}
+switch:checked slider {
+    min-width: 14px;
+    min-height: 14px;
+    margin: 2px;
+    background: @m3_on_primary;
+}
+switch:disabled {
+    border-color: alpha(@m3_on_surface, 0.12);
+    background: alpha(@m3_on_surface, 0.12);
+}
+switch:disabled slider {
+    background: alpha(@m3_on_surface, 0.38);
+}
+
+/* Slider: 8px track and a 4 x 24px handle */
+scale trough {
+    min-width: 8px;
+    min-height: 8px;
+    border: none;
+    border-radius: 4px;
+    background: @m3_secondary_container;
+}
+scale highlight {
+    margin: 0;
+    border: none;
+    border-radius: 4px;
+    background: @m3_primary;
+}
+scale slider {
+    border: none;
+    border-radius: 2px;
+    box-shadow: none;
+    background: @m3_primary;
+}
+scale.horizontal slider {
+    min-width: 4px;
+    min-height: 24px;
+    margin: -8px 0;
+}
+scale.vertical slider {
+    min-width: 24px;
+    min-height: 4px;
+    margin: 0 -8px;
+}
+scale:disabled trough {
+    background: alpha(@m3_on_surface, 0.12);
+}
+scale:disabled highlight,
+scale:disabled slider {
+    background: mix(@theme_bg_color_breeze, @m3_on_surface, 0.38);
+}
+
+/* Progress: 4px, full shape */
+progressbar trough,
+progressbar progress {
+    margin: 0;
+    border: none;
+    border-radius: 2px;
+}
+progressbar.horizontal trough,
+progressbar.horizontal progress {
+    min-height: 4px;
+}
+progressbar.vertical trough,
+progressbar.vertical progress {
+    min-width: 4px;
+}
+progressbar trough {
+    background: @m3_secondary_container;
+}
+progressbar progress {
+    background: @m3_primary;
+}
+
+/* Sidebar rows */
+.navigation-sidebar > row,
+.sidebar row,
+placessidebar row {
+    border-radius: 12px;
+}
+
+/* Tabs: no container, 3px primary line under the active one */
+notebook > header tab {
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: @m3_on_surface_variant;
+}
+notebook > header tab:hover {
+    background: alpha(@m3_on_surface, 0.08);
+}
+notebook > header tab:checked {
+    color: @m3_primary;
+}
+notebook > header.top tab:checked {
+    box-shadow: inset 0 -3px @m3_primary;
+}
+notebook > header.bottom tab:checked {
+    box-shadow: inset 0 3px @m3_primary;
+}
+notebook > header.left tab:checked {
+    box-shadow: inset -3px 0 @m3_primary;
+}
+notebook > header.right tab:checked {
+    box-shadow: inset 3px 0 @m3_primary;
+}

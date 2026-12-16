@@ -1,0 +1,965 @@
+/*
+ * Material 3 Expressive for Union, from Google's published tokens:
+ * androidx compose/material3/tokens (ButtonXSmall, FilledTonalButton, ...). 1dp = 1px.
+ * Shapes and colour roles are Material's. Touch sizes are scaled to KDE's 32px
+ * rows, because the full-size ones look oversized and misaligned in KDE apps.
+ *
+ * Breeze's own variables are resolved when it is imported, so changing them
+ * here has no effect on its rules: set the property instead.
+ * Use padding-left/-top etc: Union reads "padding: a b" as horizontal, vertical.
+ */
+
+:root {
+    /* Roles the KDE scheme carries. The rest come from roles.css. */
+    --m3-surface: custom-color("kcolorscheme", "active", "view", "background", "normal");
+    --m3-surface-container: custom-color("kcolorscheme", "active", "window", "background", "normal");
+    --m3-surface-container-high: custom-color("kcolorscheme", "active", "button", "background", "normal");
+    --m3-surface-container-highest: custom-color("kcolorscheme", "active", "window", "background", "alternate");
+    --m3-on-surface: custom-color("kcolorscheme", "active", "view", "foreground", "text");
+    --m3-on-surface-variant: custom-color("kcolorscheme", "active", "window", "foreground", "text");
+    --m3-outline: custom-color("kcolorscheme", "active", "view", "foreground", "inactive");
+    --m3-primary: custom-color("kcolorscheme", "active", "selection", "background", "normal");
+    --m3-on-primary: custom-color("kcolorscheme", "active", "selection", "foreground", "text");
+    --m3-secondary: custom-color("kcolorscheme", "active", "selection", "decoration", "hover");
+
+    /* State layers: hover 8%, focus and press 10% */
+    --m3-layer-hover: modify-color(var(--m3-on-surface-variant) set-alpha 0.08);
+    --m3-layer-press: modify-color(var(--m3-on-surface-variant) set-alpha 0.1);
+    --m3-text-layer-hover: modify-color(var(--m3-primary) set-alpha 0.08);
+    --m3-text-layer-press: modify-color(var(--m3-primary) set-alpha 0.1);
+
+    /* Disabled: 10-12% containers, 38% content */
+    --m3-disabled-container: modify-color(var(--m3-on-surface) set-alpha 0.1);
+    --m3-disabled-track: modify-color(var(--m3-on-surface) set-alpha 0.12);
+    --m3-disabled-content: modify-color(var(--m3-on-surface) set-alpha 0.38);
+
+    --m3-focus-ring: 2px solid var(--m3-secondary);
+}
+
+/* Filled tonal button, size XS: 32dp, full shape, 8dp when pressed, 12dp when selected */
+button,
+roundbutton,
+delaybutton,
+toolbutton.raised {
+    width: 32px;
+    height: 32px;
+    spacing: 4px;
+    border: none;
+    border-radius: 16px;
+    box-shadow: none;
+    background-color: var(--m3-secondary-container);
+    color: var(--m3-on-secondary-container);
+
+    &:hovered {
+        border: none;
+        background-color: mix(var(--m3-secondary-container), var(--m3-on-secondary-container), 0.08);
+    }
+
+    &:visual-focus {
+        border: none;
+        outline: var(--m3-focus-ring);
+        background-color: mix(var(--m3-secondary-container), var(--m3-on-secondary-container), 0.1);
+    }
+
+    &:pressed {
+        border: none;
+        border-radius: 8px;
+        background-color: mix(var(--m3-secondary-container), var(--m3-on-secondary-container), 0.1);
+    }
+
+    &:checked {
+        border: none;
+        border-radius: 12px;
+        background-color: var(--m3-secondary);
+        color: var(--m3-on-secondary);
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-container);
+        color: var(--m3-disabled-content);
+    }
+}
+
+button {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+button[display="icon-only"] {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+delaybutton > fill {
+    border: none;
+    border-radius: 16px;
+    background-color: var(--m3-secondary);
+}
+
+/* Filled button: the dialog's default action */
+button.default {
+    background-color: var(--m3-primary);
+    color: var(--m3-on-primary);
+
+    &:hovered {
+        background-color: mix(var(--m3-primary), var(--m3-on-primary), 0.08);
+    }
+
+    &:pressed,
+    &:visual-focus {
+        background-color: mix(var(--m3-primary), var(--m3-on-primary), 0.1);
+    }
+
+    &:disabled {
+        background-color: var(--m3-disabled-container);
+        color: var(--m3-disabled-content);
+    }
+}
+
+/* Text button */
+button.flat,
+roundbutton.flat {
+    border: none;
+    background: none;
+    color: var(--m3-primary);
+
+    &:hovered {
+        border: none;
+        background-color: var(--m3-text-layer-hover);
+    }
+
+    &:pressed,
+    &:visual-focus {
+        border: none;
+        background-color: var(--m3-text-layer-press);
+    }
+
+    &:disabled {
+        border: none;
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+/*
+ * Dolphin draws the parts of its path bar as flat buttons over the bar's full height, which stuck out
+ * of its round ends. Widget apps give flat buttons no display attribute; Qt Quick ones are put back.
+ */
+button.flat {
+    &:hovered,
+    &:pressed {
+        inset-top: 4px;
+        inset-bottom: 4px;
+        inset-left: 2px;
+        inset-right: 2px;
+    }
+}
+
+button.flat[display="text-only"],
+button.flat[display="icon-only"],
+button.flat[display="text-beside-icon"],
+button.flat[display="text-under-icon"] {
+    &:hovered,
+    &:pressed {
+        inset: 0px;
+    }
+}
+
+/* Standard icon button, size XS: 32dp, 20dp icon */
+toolbutton {
+    border: none;
+    border-radius: 16px;
+    icon-size: 20px;
+
+    &:hovered {
+        border: none;
+        background-color: var(--m3-layer-hover);
+    }
+
+    &:visual-focus {
+        border: none;
+        outline: var(--m3-focus-ring);
+        background-color: var(--m3-layer-press);
+    }
+
+    &:pressed {
+        border: none;
+        border-radius: 8px;
+        background-color: var(--m3-layer-press);
+    }
+
+    &:checked {
+        border: none;
+        border-radius: 12px;
+        background-color: var(--m3-secondary-container);
+        color: var(--m3-on-secondary-container);
+    }
+
+    &:disabled {
+        border: none;
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+/*
+ * Fields take Material's search bar look: full shape, filled container. KDE's
+ * search boxes reach Union as plain text fields, so they can't be styled apart.
+ * The faint outline keeps fields visible on any surface.
+ */
+textfield,
+textarea,
+spinbox,
+searchfield,
+combobox,
+combobox.editable {
+    border-radius: 16px;
+    border: 1px solid var(--m3-outline-variant);
+    background-color: var(--m3-surface-container-highest);
+    color: var(--m3-on-surface);
+    box-shadow: none;
+
+    &:hovered {
+        border: 1px solid var(--m3-outline);
+    }
+
+    /* 1px border + 1px outline = 2dp, without moving the text */
+    &:pressed,
+    &:active-focus,
+    &:visual-focus {
+        border: 1px solid var(--m3-primary);
+        outline: 1px solid var(--m3-primary);
+        background-color: var(--m3-surface-container-highest);
+    }
+
+    & > .placeholder {
+        color: var(--m3-on-surface-variant);
+    }
+
+    &:disabled {
+        border: 1px solid var(--m3-disabled-track);
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+textfield,
+spinbox,
+searchfield,
+combobox {
+    height: 32px;
+}
+
+textfield,
+searchfield,
+combobox {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+combobox.flat {
+    border: none;
+    background: none;
+}
+
+textarea {
+    border-radius: 12px;
+}
+
+/* The text box inside a spin box or combo box: its parent draws the frame */
+spinbox textfield,
+combobox textfield {
+    padding-top: 0px;
+    padding-bottom: 0px;
+    padding-left: var(--medium-spacing);
+    padding-right: var(--medium-spacing);
+}
+
+/*
+ * Spin box buttons, in Qt Quick apps: icon buttons without Breeze's dividers. Widget apps ignore
+ * this: Union draws their arrows itself. Breeze styles each side, so each must be named here.
+ */
+spinbox > indicator,
+spinbox > indicator.decrease,
+spinbox > indicator.increase {
+    width: 24px;
+    border: none;
+    border-radius: 12px;
+    margin: 4px;
+    icon-color: var(--m3-on-surface-variant);
+
+    &:hovered {
+        border: none;
+        border-radius: 12px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-hover);
+        icon-color: var(--m3-primary);
+    }
+
+    &:pressed {
+        border: none;
+        border-radius: 8px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-press);
+        icon-color: var(--m3-primary);
+    }
+}
+
+/* The disabled state is on the spin box, not its buttons */
+spinbox:disabled > indicator,
+spinbox:disabled > indicator.decrease,
+spinbox:disabled > indicator.increase {
+    icon-color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+}
+
+/* Too narrow for side buttons: stacked arrows */
+spinbox.constrained > indicator,
+spinbox.constrained > indicator.decrease,
+spinbox.constrained > indicator.increase {
+    margin: 0px;
+    margin-right: 4px;
+
+    &:hovered,
+    &:pressed {
+        margin: 0px;
+        margin-right: 4px;
+        background: none;
+    }
+}
+
+textfield.inside-table {
+    height: var(--large-element-size);
+    border: none;
+    border-radius: 0px;
+}
+
+/* Slider: Material's XS one at half size, so 8px track and 4 x 24px handle */
+slider,
+rangeslider {
+    border: none;
+    border-radius: 4px;
+    background-color: var(--m3-secondary-container);
+
+    & > fill {
+        border: none;
+        border-radius: 4px;
+        background-color: var(--m3-primary);
+    }
+
+    & > handle {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+        box-shadow: none;
+    }
+
+    &.horizontal {
+        height: 8px;
+
+        & > handle {
+            width: 12px;
+            height: 24px;
+            border-left: 4px solid var(--m3-surface-container);
+            border-right: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &.vertical {
+        width: 8px;
+
+        & > handle {
+            width: 24px;
+            height: 12px;
+            border-top: 4px solid var(--m3-surface-container);
+            border-bottom: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        & > fill {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+
+        & > handle {
+            background-color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+        }
+    }
+}
+
+slider.horizontal:pressed > handle,
+rangeslider.horizontal > handle:pressed {
+    background-color: var(--m3-primary);
+    border-left: 5px solid var(--m3-surface-container);
+    border-right: 5px solid var(--m3-surface-container);
+}
+
+slider.vertical:pressed > handle,
+rangeslider.vertical > handle:pressed {
+    background-color: var(--m3-primary);
+    border-top: 5px solid var(--m3-surface-container);
+    border-bottom: 5px solid var(--m3-surface-container);
+}
+
+/* Linear progress indicator: 4dp, full shape */
+progressbar {
+    border: none;
+    border-radius: 2px;
+    background-color: var(--m3-secondary-container);
+
+    & > track,
+    & > chunk {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+    }
+
+    &.horizontal {
+        height: 4px;
+    }
+
+    &.vertical {
+        width: 4px;
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        & > track,
+        & > chunk {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Checkbox: 18dp, 2dp corners and outline. Radio button: 20dp */
+checkbox,
+checkdelegate,
+radiobutton,
+radiodelegate {
+    & > indicator {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--m3-on-surface-variant);
+        border-radius: 2px;
+        background: none;
+    }
+
+    &:hovered > indicator {
+        border-color: var(--m3-on-surface);
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-primary);
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled > indicator,
+    &:checked:disabled > indicator {
+        border: 2px solid var(--m3-disabled-content);
+    }
+}
+
+checkbox,
+checkdelegate {
+    &:checked > indicator,
+    &.indeterminate > indicator {
+        background-color: var(--m3-primary);
+        background-image-mask-color: var(--m3-on-primary);
+    }
+
+    &:checked:disabled > indicator {
+        background-color: var(--m3-disabled-content);
+        background-image-mask-color: var(--m3-surface);
+    }
+}
+
+radiobutton,
+radiodelegate {
+    & > indicator {
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+    }
+
+    &:checked > indicator {
+        background-color: var(--m3-surface-container);
+        background-image-mask-color: var(--m3-primary);
+    }
+
+    &:checked:disabled > indicator {
+        background-image-mask-color: var(--m3-disabled-content);
+    }
+}
+
+/* Switch: Material's 52 x 32dp one at 5/8 size, to sit inside a KDE row */
+switch,
+switchdelegate {
+    & > indicator {
+        width: 32px;
+        height: 20px;
+        border: 1px solid var(--m3-outline);
+        border-radius: 10px;
+        background-color: var(--m3-surface-container-highest);
+
+        & > handle {
+            width: 10px;
+            height: 10px;
+            margin-left: 5px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--m3-outline);
+        }
+    }
+
+    &:hovered > indicator {
+        border-color: var(--m3-outline);
+
+        & > handle {
+            background-color: var(--m3-on-surface-variant);
+        }
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-primary);
+        background-color: var(--m3-primary);
+
+        & > handle {
+            width: 14px;
+            height: 14px;
+            margin-left: 3px;
+            margin-right: 3px;
+            border: none;
+            border-radius: 7px;
+            background-color: var(--m3-on-primary);
+        }
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled > indicator {
+        border-color: var(--m3-disabled-track);
+        background-color: var(--m3-disabled-track);
+
+        & > handle {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Keep a trailing switch in line with the arrows on neighbouring rows */
+itemdelegate switch {
+    padding-right: 6px;
+}
+
+/* On a selected row the usual primary track would vanish, so invert the switch */
+itemdelegate:highlighted switch,
+itemdelegate:pressed switch {
+    & > indicator {
+        border-color: var(--m3-on-primary);
+        background: none;
+
+        & > handle {
+            background-color: var(--m3-on-primary);
+        }
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-on-primary);
+        background-color: var(--m3-on-primary);
+
+        & > handle {
+            background-color: var(--m3-primary);
+        }
+    }
+
+    &:disabled > indicator {
+        opacity: 0.38;
+    }
+}
+
+/*
+ * Breeze insets a row only while hovered or selected, which moves anything the
+ * app positions from the inset. Use the same inset all the time.
+ */
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate {
+    &.inside-list.hover-enabled {
+        inset: var(--medium-spacing);
+        inset-bottom: 0px;
+
+        &.last-in-list {
+            inset-bottom: var(--medium-spacing);
+        }
+
+        /* Stripes must meet */
+        &.alternating-colors {
+            inset: 0px;
+        }
+    }
+}
+
+/* Rows outside a list, such as Discover's sidebar. Breeze's rules for rows inside lists still win. */
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate {
+    border-radius: 12px;
+}
+
+/*
+ * List rows: state layers, and primary when selected. Material uses
+ * secondary-container there, but many KDE apps draw the text themselves in the
+ * scheme's selection colour, which is only readable on primary.
+ */
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem {
+    &:hovered {
+        border: none;
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.08);
+    }
+
+    &:active-focus {
+        border: none;
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.1);
+    }
+
+    &:pressed,
+    &:highlighted {
+        border: none;
+        background-color: var(--m3-primary);
+        color: var(--m3-on-primary);
+    }
+
+    &:disabled {
+        border: none;
+        background-color: transparent;
+        color: var(--m3-disabled-content);
+    }
+
+    &.inside-list.hover-enabled {
+        &:hovered,
+        &:active-focus,
+        &:pressed,
+        &:highlighted {
+            border-radius: 12px;
+        }
+    }
+}
+
+/*
+ * The Places list in Dolphin and file dialogs uses the normal text colour unless it has the focus,
+ * unreadable on primary. It doesn't say which view it is in, so darken all such rows and put
+ * back those in a known view, whose text the style or the app draws in on-primary.
+ */
+itemviewitem:highlighted {
+    background-color: var(--m3-secondary-container);
+}
+
+itemviewitem:active-focus:highlighted,
+listview itemviewitem:highlighted,
+treeview itemviewitem:highlighted,
+tableview itemviewitem:highlighted,
+columnview itemviewitem:highlighted,
+popup itemviewitem:highlighted {
+    background-color: var(--m3-primary);
+}
+
+/* Dolphin's files keep Breeze's see-through highlight when focused too */
+graphicsview itemviewitem:active-focus:highlighted {
+    background-color: modify-color(var(--m3-primary) set-alpha 0.75);
+}
+
+/* Dolphin's Folders panel keeps the normal text colour on its selected row, unreadable on primary. */
+dock graphicsview itemviewitem:highlighted,
+dock graphicsview itemviewitem:active-focus:highlighted {
+    background-color: var(--m3-secondary-container);
+}
+
+/* Menu: surface-container, 4dp corners, state layers instead of borders */
+menu {
+    border: none;
+    border-radius: 4px;
+    background-color: var(--m3-surface-container);
+}
+
+menuitem {
+    border-radius: 4px;
+    color: var(--m3-on-surface);
+
+    &:hovered,
+    &.with-submenu:highlighted {
+        border: none;
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.08);
+    }
+
+    &:pressed,
+    &.with-submenu:pressed {
+        border: none;
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.1);
+        color: var(--m3-on-surface);
+    }
+
+    &:disabled {
+        border: none;
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+/* Menu bar: full-shape state layers, secondary-container while its menu is open */
+menubaritem {
+    border: none;
+    border-radius: 14px;
+    color: var(--m3-on-surface-variant);
+
+    &:hovered,
+    &:highlighted {
+        border: none;
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.08);
+        color: var(--m3-on-surface);
+    }
+
+    &:pressed {
+        border: none;
+        background-color: var(--m3-secondary-container);
+        color: var(--m3-on-secondary-container);
+    }
+
+    &:disabled {
+        border: none;
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+/*
+ * Primary navigation tabs: no container, primary label and a 3dp primary
+ * indicator on the active one, outline-variant divider. 32px high.
+ */
+tabbutton {
+    padding-left: 16px;
+    padding-right: 16px;
+    border: none;
+    border-radius: 0px;
+    background: none;
+    color: var(--m3-on-surface-variant);
+
+    &[direction="top"],
+    &[direction="bottom"] {
+        height: 32px;
+        border: none;
+    }
+
+    &[direction="left"],
+    &[direction="right"] {
+        width: 32px;
+        padding-left: var(--medium-spacing);
+        padding-right: var(--medium-spacing);
+        border: none;
+    }
+
+    &.first,
+    &.last {
+        border-radius: 0px;
+    }
+
+    &:hovered {
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.08);
+        color: var(--m3-on-surface);
+    }
+
+    &:pressed {
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.1);
+        color: var(--m3-on-surface);
+    }
+
+    &:visual-focus {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:checked,
+    &:highlighted {
+        border: none;
+        background: none;
+        color: var(--m3-primary);
+
+        &[direction="top"] {
+            border: none;
+            border-radius: 0px;
+            border-bottom: 3px solid var(--m3-primary);
+        }
+
+        &[direction="bottom"] {
+            border: none;
+            border-radius: 0px;
+            border-top: 3px solid var(--m3-primary);
+        }
+
+        &[direction="left"] {
+            border: none;
+            border-radius: 0px;
+            border-right: 3px solid var(--m3-primary);
+        }
+
+        &[direction="right"] {
+            border: none;
+            border-radius: 0px;
+            border-left: 3px solid var(--m3-primary);
+        }
+    }
+
+    &:disabled {
+        background: none;
+        color: var(--m3-disabled-content);
+    }
+}
+
+/* Qt Quick tabs carry this hint, which Breeze styles separately */
+tabbutton.immutable {
+    border: none;
+    background: none;
+
+    &[direction="top"],
+    &[direction="bottom"],
+    &[direction="left"],
+    &[direction="right"] {
+        border: none;
+    }
+
+    &:hovered {
+        background-color: modify-color(var(--m3-on-surface) set-alpha 0.08);
+    }
+
+    &:checked {
+        border: none;
+        background: none;
+        color: var(--m3-primary);
+
+        &[direction="top"] {
+            border: none;
+            border-bottom: 3px solid var(--m3-primary);
+        }
+
+        &[direction="bottom"] {
+            border: none;
+            border-top: 3px solid var(--m3-primary);
+        }
+
+        &[direction="left"] {
+            border: none;
+            border-right: 3px solid var(--m3-primary);
+        }
+
+        &[direction="right"] {
+            border: none;
+            border-left: 3px solid var(--m3-primary);
+        }
+    }
+}
+
+tabbutton:checked:hovered,
+tabbutton:highlighted:hovered,
+tabbutton.immutable:checked:hovered {
+    background-color: var(--m3-text-layer-hover);
+}
+
+tabbar.immutable {
+    background: none;
+}
+
+tabbar {
+    &[direction="top"] {
+        border-bottom: 1px solid var(--m3-outline-variant);
+    }
+
+    &[direction="bottom"] {
+        border-top: 1px solid var(--m3-outline-variant);
+    }
+}
+
+tabwidget {
+    border: none;
+    border-radius: 0px;
+}
+
+/* Dialog: surface-container-high, 28dp corners, no outline */
+dialog {
+    padding: 24px;
+    border: none;
+    border-radius: 28px;
+    background-color: var(--m3-surface-container-high);
+    color: var(--m3-on-surface-variant);
+
+    .header {
+        padding: 24px;
+        padding-bottom: 0px;
+        font-size: 24px;
+        color: var(--m3-on-surface);
+    }
+
+    dialogbuttonbox {
+        padding: 24px;
+        padding-top: 0px;
+    }
+}
+
+dialogbuttonbox {
+    spacing: 8px;
+}
+
+/* Plain tooltip: inverse-surface, 4dp corners */
+tooltip {
+    border: none;
+    border-radius: 4px;
+    background-color: var(--m3-inverse-surface);
+    color: var(--m3-inverse-on-surface);
+}
+
+/* Material has no scrollbar component: a bare full-shape thumb in its roles */
+scrollbar {
+    &.horizontal {
+        border: none;
+    }
+
+    &.vertical {
+        border: none;
+    }
+
+    & > handle {
+        border: none;
+        background-color: var(--m3-outline-variant);
+
+        &:hovered,
+        &:pressed {
+            border: none;
+            background-color: var(--m3-outline);
+        }
+    }
+
+    &.noninteractive > handle {
+        border: none;
+        background-color: var(--m3-outline-variant);
+    }
+}
