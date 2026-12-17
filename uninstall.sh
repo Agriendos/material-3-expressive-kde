@@ -37,6 +37,15 @@ done
 if grep -qsxF '{ "appearance": { "cssName": "custom:m3e", "followSystemTheme": true } }' "$TEAMS/config.json"; then
     rm "$TEAMS/config.json"
 fi
+if [ -e ~/.local/share/fonts/m3e ]; then
+    rm -rf ~/.local/share/fonts/m3e
+    if command -v fc-cache >/dev/null; then fc-cache -f ~/.local/share/fonts; fi
+fi
+marker=~/.local/state/m3e-desktop/flatpak-override
+if [ -e "$marker" ]; then  # only if install.sh added it: you may have set it yourself
+    sed -i 's|xdg-data/union:ro;||' ~/.local/share/flatpak/overrides/global 2>/dev/null || true
+    rm "$marker"
+fi
 dropin=~/.config/systemd/user/plasma-plasmashell.service.d/menufix.conf
 if [ -e "$dropin" ]; then rm "$dropin"; systemctl --user daemon-reload; fi
 rm -f ~/.local/bin/m3e-roles "$STATE"

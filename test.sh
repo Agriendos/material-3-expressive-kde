@@ -19,9 +19,11 @@ mkdir -p "$TEAMS" ~/.config/gtk-3.0
 echo "@import 'colors.css';" > ~/dotfile.css
 ln -s ~/dotfile.css ~/.config/gtk-3.0/gtk.css
 kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
+kwriteconfig6 --file kdeglobals --group General --key toolBarFont 'Noto Sans,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
 kwriteconfig6 --file kwinrc --group Plugins --key glideEnabled true
 kwriteconfig6 --file kdeglobals --group Colors:Header --key BackgroundNormal '#112233'
 kwriteconfig6 --file klassy/klassyrc --group TitleBarOpacity --key ActiveTitleBarOpacity 50
+font_before=$(key kdeglobals General font)
 cp ~/.config/kdeglobals ~/original-kdeglobals
 
 # One part alone must not need or create the others
@@ -31,8 +33,12 @@ is "$(key kwinrc Plugins glideEnabled)" false
 ./uninstall.sh
 is "$(key kwinrc Plugins glideEnabled)" true
 
-for _ in 1 2; do ./install.sh app plasma gtk spring teams menufix; done  # the second run is an update
+for _ in 1 2; do ./install.sh app plasma gtk spring font teams menufix; done  # the second run is an update
 is "$(key kdeglobals KDE widgetStyle)" Union
+is "$(key kdeglobals General font)" "Google Sans Flex,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+is "$(key kdeglobals General toolBarFont | cut -d, -f1-2)" "Google Sans Flex,11"  # your size kept
+is "$(fc-list : family | grep -cx "Google Sans Flex")" 1
+is "$(flatpak override --user --show | grep -c xdg-data/union)" 1
 is "$(key plasmarc Theme name)" m3e
 is "$(key kdeglobals Colors:Header BackgroundNormal)" "#7f112233"
 backups=(~/.local/share/m3e-desktop/backups/*)
@@ -47,6 +53,9 @@ grep -q -- '--m3-primary' "$TEAMS/themes/m3e/theme.css"
 ./uninstall.sh
 is "$(key kdeglobals KDE widgetStyle)" Breeze
 is "$(key kdeglobals KDE unionStyle)" ""
+is "$(key kdeglobals General font)" "$font_before"
+is "$(key kdeglobals General toolBarFont | cut -d, -f1-2)" "Noto Sans,11"
+is "$(flatpak override --user --show | grep -c xdg-data/union || true)" 0
 is "$(key kdeglobals Colors:Header BackgroundNormal)" "#112233"
 [ -L ~/.config/gtk-3.0/gtk.css ]
 [ "$(key plasmarc Theme name)" != m3e ]
