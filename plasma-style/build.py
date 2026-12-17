@@ -169,7 +169,7 @@ def build(out):
     s.save(out / "widgets/tabbar")
 
     s = Svg()
-    for prefix, c, o in (("normal", "Text", .1), ("minimized", "Text", .05), ("hover", "Highlight", .2),
+    for prefix, c, o in (("normal", "Text", .2), ("minimized", "Text", .1), ("hover", "Highlight", .2),
                          ("focus", "Highlight", .2), ("attention", "NeutralText", .35), ("progress", "PositiveText", .35)):
         s.frame(prefix, 12, [(c, o)], margins=(4,) * 4, pad=3)  # gap between neighbours
     s.save(out / "widgets/tasks")
