@@ -251,11 +251,12 @@ combobox {
     height: 32px;
 }
 
+/* As wide as the 16px round ends, so text and the cursor start where the curve stops */
 textfield,
 searchfield,
 combobox {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 combobox.flat {
