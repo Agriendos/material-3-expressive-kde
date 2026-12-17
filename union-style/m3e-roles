@@ -43,7 +43,7 @@ for path, text in files:
 # resets this colour on every change, and its toolbar_opacity does not cover it.
 HEADER = ["--file", "kdeglobals", "--group", "Colors:Header", "--key", "BackgroundNormal"]
 opacity = int(subprocess.run(["kreadconfig6", "--file", "klassy/klassyrc", "--group", "TitleBarOpacity", "--key",
-                              "TitleBarOpacityActive", "--default", "-1"], capture_output=True, text=True, check=True).stdout)  # -1: no Klassy, or never set
+                              "ActiveTitleBarOpacity", "--default", "-1"], capture_output=True, text=True, check=True).stdout)  # -1: no Klassy, or never set
 header = subprocess.run(["kreadconfig6", *HEADER], capture_output=True, text=True, check=True).stdout.strip()
 if OUT.parent.is_dir() and 0 <= opacity <= 100 and re.fullmatch("#([0-9a-fA-F]{2})?[0-9a-fA-F]{6}", header):
     wanted = f"#{round(opacity * 2.55):02x}{header[-6:]}"

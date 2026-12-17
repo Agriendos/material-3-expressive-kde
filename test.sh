@@ -21,7 +21,7 @@ ln -s ~/dotfile.css ~/.config/gtk-3.0/gtk.css
 kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
 kwriteconfig6 --file kwinrc --group Plugins --key glideEnabled true
 kwriteconfig6 --file kdeglobals --group Colors:Header --key BackgroundNormal '#112233'
-kwriteconfig6 --file klassy/klassyrc --group TitleBarOpacity --key TitleBarOpacityActive 50
+kwriteconfig6 --file klassy/klassyrc --group TitleBarOpacity --key ActiveTitleBarOpacity 50
 cp ~/.config/kdeglobals ~/original-kdeglobals
 
 # One part alone must not need or create the others
