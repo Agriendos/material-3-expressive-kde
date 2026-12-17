@@ -46,6 +46,21 @@ Then follow what it prints: set the colour hook, and log out and back in. To upd
 
 It installs for your user only and doesn't need root.
 
+### Login screen
+
+The login screen runs as its own system user and can't read your home folder, so it falls back to Breeze. Fedora 45 KDE uses Plasma Login Manager, not SDDM: SDDM themes and settings do nothing there.
+
+Copy the Plasma style and font, plus your icon theme if it lives in your home folder (without it, the login button loses its arrow):
+
+```sh
+sudo cp -r ~/.local/share/plasma/desktoptheme/m3e /usr/share/plasma/desktoptheme/
+sudo install -Dm 644 ~/.local/share/fonts/m3e/GoogleSansFlex.ttf /usr/share/fonts/m3e/GoogleSansFlex.ttf && sudo fc-cache -f
+sudo cp -r ~/.local/share/icons/YOUR-ICON-THEME /usr/share/icons/
+sudo restorecon -R /usr/share/plasma/desktoptheme/m3e /usr/share/fonts/m3e /usr/share/icons/YOUR-ICON-THEME   # Fedora (SELinux) only
+```
+
+Then in System Settings > Login Screen, apply your Plasma settings. These copies don't update with `./install.sh`: after an update, delete `/usr/share/plasma/desktoptheme/m3e` and copy it again.
+
 ## Uninstall
 
 ```sh
