@@ -60,6 +60,23 @@ class Svg:
             self.hints(p, (0, 0, 0, 0), "inset")
         self.y += far + t + 8
 
+    def bar(self, prefix, r, pad, c, h=3, gap=1):
+        """A frame that is only a thin bar along the bottom, inside a tile of radius r and rim pad."""
+        p, y0, t = prefix + "-", self.y, r + pad
+        far, inset = t + EDGE, r * 2 // 3  # inset: clear of the rounded corner across the bar's height
+        y = r - gap - h
+        fill = f'class="ColorScheme-{c}" style="fill:currentColor;fill-opacity:1"'
+        for name, x, ty, w, bx, bw in (("topleft", 0, 0, t, 0, 0), ("top", t, 0, EDGE, 0, 0), ("topright", far, 0, t, 0, 0),
+                                       ("left", 0, t, t, 0, 0), ("center", t, t, EDGE, 0, 0), ("right", far, t, t, 0, 0),
+                                       ("bottomleft", 0, far, t, pad + inset, t - pad - inset),
+                                       ("bottom", t, far, EDGE, 0, EDGE), ("bottomright", far, far, t, 0, r - inset)):
+            th = EDGE if ty == t else t
+            inner = f'<rect width="{w}" height="{th}" style="fill:#000;fill-opacity:.001"/>'  # keeps the tile its full size
+            if bw:
+                inner += f'<rect x="{bx}" y="{y}" width="{bw}" height="{h}" {fill}/>'
+            self.add(p + name, x, y0 + ty, inner)
+        self.y += far + t + 8
+
     def hints(self, p, m, kind="margin"):
         left, top, right, bottom = m
         for side, w, h in (("left", left, 2), ("right", right, 2), ("top", 2, top), ("bottom", 2, bottom)):
@@ -170,8 +187,10 @@ def build(out):
 
     s = Svg()
     for prefix, c, o in (("normal", "Text", .2), ("minimized", "Text", .1), ("hover", "Highlight", .2),
-                         ("focus", "Highlight", .2), ("attention", "NeutralText", .35), ("progress", "PositiveText", .35)):
+                         ("focus", "Highlight", .2), ("attention", "NeutralText", .35)):
         s.frame(prefix, 12, [(c, o)], margins=(4,) * 4, pad=3)  # gap between neighbours
+    # Plasma clips this frame to the progress width: a whole rounded tile cut short looks broken, a bar doesn't
+    s.bar("progress", 12, 3, "Highlight")
     s.save(out / "widgets/tasks")
 
     # Slider: 8px track and upright bar handle, like the apps
