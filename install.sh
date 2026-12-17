@@ -1,14 +1,18 @@
 #!/bin/bash
-# Install for this user: ./install.sh [app] [plasma] [gtk] [spring] [teams] [menufix]
-# With no arguments: app plasma gtk spring. Run again to update. Undo everything: ./uninstall.sh
+# Install for this user: ./install.sh [app] [plasma] [gtk] [spring] [font] [teams] [menufix]
+# With no arguments: app plasma gtk spring font. Run again to update. Undo everything: ./uninstall.sh
 set -euo pipefail
 cd "$(dirname "$0")"
 die() { echo "$*" >&2; exit 1; }
 STATE=~/.local/state/m3e-desktop/previous
 TEAMS=~/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux
+FONT=~/.local/share/fonts/m3e/GoogleSansFlex.ttf
+# Pinned to one commit of Google's font repository, and checked, so the download can't change under us
+FONT_URL='https://raw.githubusercontent.com/google/fonts/fa826bb2a3e26df8c1bee99351fc0d039aeed7d2/ofl/googlesansflex/GoogleSansFlex%5BROND,opsz,slnt,wdth,wght%5D.ttf'
+FONT_SHA256=a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba
 
 # Check everything before changing anything
-[ $# -gt 0 ] || set -- app plasma gtk spring
+[ $# -gt 0 ] || set -- app plasma gtk spring font
 [ "$EUID" -ne 0 ] || die "Run this as yourself, not root"
 need=(kreadconfig6 kwriteconfig6 python3)
 colours=
@@ -19,17 +23,25 @@ for part in "$@"; do
         plasma) need+=(plasma-apply-desktoptheme) ;;
         gtk) colours=1 ;;
         spring) ;;
+        font) need+=(curl sha256sum fc-cache) ;;
         teams) colours=1
              [ -d "$TEAMS" ] || die "teams: start Teams for Linux (Flatpak) once first" ;;
         menufix) need+=(cmake c++ systemctl)
              [ -d /usr/share/union ] || die "menufix: Union is not installed"
              [ -x /usr/bin/plasmashell ] || die "menufix: /usr/bin/plasmashell not found" ;;
-        *) die "Unknown part: $part. Choose from: app plasma gtk spring teams menufix" ;;
+        *) die "Unknown part: $part. Choose from: app plasma gtk spring font teams menufix" ;;
     esac
 done
 for cmd in "${need[@]}"; do command -v "$cmd" >/dev/null || die "Missing command: $cmd"; done
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || die "Python 3.12 or newer is needed"
 [ -z "$colours" ] || [ -e "/tmp/kde-material-you-colors-$(id -un).json" ] || die "Start kde-material-you-colors first: the colours come from it"
+font_download= build=
+trap 'rm -rf "$font_download" "$build"' EXIT  # one trap: a second would replace the first
+if [[ " $* " == *" font "* && ! -e $FONT ]]; then  # download now, so a failed download changes nothing
+    font_download=$(mktemp)
+    curl -fsSL --proto '=https' -o "$font_download" "$FONT_URL" || die "font: could not download Google Sans Flex"
+    echo "$FONT_SHA256  $font_download" | sha256sum -c --quiet - || die "font: the download is not the expected file"
+fi
 
 # Full copies of every settings file this may change. uninstall.sh doesn't need them: they are a safety net
 BACKUP=~/.local/share/m3e-desktop/backups/$(date +%Y-%m-%d-%H%M%S-%N)
@@ -60,7 +72,12 @@ for part in "$@"; do
             fi
             set_key kdeglobals ColorEffects:Inactive ChangeSelectionColor false
             set_key kdeglobals KDE unionStyle m3e
-            set_key kdeglobals KDE widgetStyle Union ;;
+            set_key kdeglobals KDE widgetStyle Union
+            # Flatpak apps can't see ~/.local/share and would fall back to Breeze. Read-only, this folder only
+            if command -v flatpak >/dev/null && ! grep -qF 'xdg-data/union' <<<"$(flatpak override --user --show)"; then  # not piped: grep -q can SIGPIPE it
+                flatpak override --user --filesystem=xdg-data/union:ro
+                mkdir -p "${STATE%/*}"; touch "${STATE%/*}/flatpak-override"  # so uninstall.sh removes only what it added
+            fi ;;
         plasma)
             python3 plasma-style/build.py ~/.local/share/plasma/desktoptheme/m3e
             set_key plasmarc Theme name m3e
@@ -77,6 +94,16 @@ for part in "$@"; do
             cp -r kwin-effect/m3e_spring ~/.local/share/kwin/effects/
             for effect in scale glide fade; do set_key kwinrc Plugins "${effect}Enabled" false; done  # only one may run
             set_key kwinrc Plugins m3e_springEnabled true ;;
+        font)
+            if [ -n "$font_download" ]; then
+                install -Dm 644 "$font_download" "$FONT"  # not mv: the file gets the fonts folder's SELinux label
+                fc-cache -f "${FONT%/*}"
+            fi
+            for k in font:10 menuFont:10 toolBarFont:9 smallestReadableFont:8; do  # keep your sizes
+                size=$(kreadconfig6 --file kdeglobals --group General --key "${k%:*}" | cut -d, -f2)
+                [[ $size =~ ^[0-9]+(\.[0-9]+)?$ ]] || size=${k#*:}
+                set_key kdeglobals General "${k%:*}" "Google Sans Flex,$size,-1,5,400,0,0,0,0,0,0,0,0,0,0,1"
+            done ;;
         teams)
             mkdir -p "$TEAMS/themes/m3e"
             install -m 644 teams-theme/theme.json teams-theme/base.css "$TEAMS/themes/m3e/"
@@ -86,7 +113,7 @@ for part in "$@"; do
                 echo '{ "appearance": { "cssName": "custom:m3e", "followSystemTheme": true } }' > "$TEAMS/config.json"
             fi ;;
         menufix)
-            build=$(mktemp -d); trap 'rm -rf "$build"' EXIT
+            build=$(mktemp -d)
             cmake -S menu-fix -B "$build" -DCMAKE_BUILD_TYPE=Release >/dev/null
             cmake --build "$build"
             install -D "$build/libmenufix.so" ~/.local/lib/m3e-qt-plugins/styles/menufix.so

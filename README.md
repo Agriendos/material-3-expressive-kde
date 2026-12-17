@@ -11,10 +11,11 @@ Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colo
 
 | Part | What it does | Installed by default |
 |---|---|---|
-| `app` | Style for Qt 6 and KDE apps, built on KDE's Union style engine | Yes |
+| `app` | Style for Qt 6 and KDE apps, built on KDE's Union style engine. Also lets Flatpak apps read it | Yes |
 | `plasma` | Panel, launcher, pop-ups and sliders | Yes |
 | `gtk` | GTK 3, GTK 4 and libadwaita apps | Yes |
 | `spring` | Windows spring open | Yes |
+| `font` | Google Sans Flex as the system font, keeping your sizes. Downloaded from Google's font repository | Yes |
 | `teams` | Theme for Teams for Linux (Flatpak). A Teams update may break parts of it | No |
 | `menufix` | Stops two-line rows in panel menus being cut off, a Union bug. Compiled on your machine | No |
 
@@ -24,6 +25,7 @@ Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colo
 - For `app` and `menufix`: **Union**, KDE's new style engine (package `plasma-union` on Fedora). Only tried with 6.8
 - [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors), running: it makes the colours for `app`, `gtk` and `teams`
 - Python 3.12 or newer
+- For `font`: `curl`
 - For `gtk`: KDE's GTK settings (`kde-gtk-config`), which most Plasma desktops have
 - For `menufix`: CMake, a C++ compiler and the Qt 6 development files (`qt6-qtbase-devel` on Fedora)
 
@@ -50,7 +52,7 @@ It installs for your user only and doesn't need root.
 ./uninstall.sh
 ```
 
-This removes every part and puts back the app style, Plasma style and window animation you had before. Settings you changed since are left alone. Then take `m3e-roles` out of the colour hook.
+This removes every part and puts back the app style, Plasma style, fonts and window animation you had before. Settings you changed since are left alone. Then take `m3e-roles` out of the colour hook.
 
 ### Full backup
 
@@ -66,8 +68,6 @@ This also undoes any other changes made to those files since. Log out and back i
 
 - Qt 5 and Electron apps can't use these styles.
 - Open apps keep their old colours until you reopen them.
-- Flatpak KDE apps can't see the style unless you let them:
-  `flatpak override --user --filesystem=xdg-data/union:ro --env=XDG_DATA_DIRS=/app/share:/usr/share:/usr/share/runtime/share:/run/host/user-share:/run/host/share:$HOME/.local/share <app>`
 - After a big Qt update, run `./install.sh menufix` again if two-line menu rows are cut off.
 - Buttons in Plasma's own pop-ups have 8px corners, not pills, because Plasma draws its checkboxes with the same frame.
 
