@@ -28,7 +28,7 @@ if [ -d ~/.local/share/union/styles/m3e ] && [[ $header =~ ^#[0-9a-fA-F]{8}$ ]];
 fi
 
 rm -rf ~/.local/share/union/styles/m3e ~/.local/share/union/styles/m3e-nightly ~/.local/share/plasma/desktoptheme/m3e ~/.local/share/kwin/effects/m3e_spring \
-    ~/.local/lib/m3e-qt-plugins "$TEAMS/themes/m3e"
+    ~/.local/lib/m3e-qt-plugins "$TEAMS/themes/m3e" ~/.t3/userdata/themes/m3e.json
 for v in 3 4; do
     css=~/.config/gtk-$v.0
     if [ -e "$css/gtk.css" ]; then sed -i --follow-symlinks "/^@import 'm3e\(-gtk4\)\?\.css';\$/d" "$css/gtk.css"; fi
