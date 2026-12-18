@@ -373,3 +373,8 @@ scrollbar {
         background-color: var(--m3-outline-variant);
     }
 }
+
+/* Text is its own part now: overrides.css's tooltip colour no longer reaches it */
+tooltip::part(text) {
+    color: var(--m3-inverse-on-surface);
+}
