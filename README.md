@@ -22,7 +22,7 @@ Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colo
 ## Requirements
 
 - Plasma 6
-- For `app` and `menufix`: **Union**, KDE's new style engine (package `plasma-union` on Fedora). Only tried with 6.8
+- For `app` and `menufix`: **Union**, KDE's new style engine (package `plasma-union` on Fedora). Only tried with 6.8. Kwi's nightly Flatpak bundles a newer Union, so `app` points it at `m3e-nightly`, the same style built on that newer Breeze
 - [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors), running: it makes the colours for `app`, `gtk` and `teams`
 - Python 3.12 or newer
 - For `font`: `curl`

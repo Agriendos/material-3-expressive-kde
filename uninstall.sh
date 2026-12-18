@@ -27,7 +27,7 @@ if [ -d ~/.local/share/union/styles/m3e ] && [[ $header =~ ^#[0-9a-fA-F]{8}$ ]];
     kwriteconfig6 --file kdeglobals --group Colors:Header --key BackgroundNormal "#${header:3}"
 fi
 
-rm -rf ~/.local/share/union/styles/m3e ~/.local/share/plasma/desktoptheme/m3e ~/.local/share/kwin/effects/m3e_spring \
+rm -rf ~/.local/share/union/styles/m3e ~/.local/share/union/styles/m3e-nightly ~/.local/share/plasma/desktoptheme/m3e ~/.local/share/kwin/effects/m3e_spring \
     ~/.local/lib/m3e-qt-plugins "$TEAMS/themes/m3e"
 for v in 3 4; do
     css=~/.config/gtk-$v.0
@@ -45,6 +45,10 @@ marker=~/.local/state/m3e-desktop/flatpak-override
 if [ -e "$marker" ]; then  # only if install.sh added it: you may have set it yourself
     sed -i 's|xdg-data/union:ro;||' ~/.local/share/flatpak/overrides/global 2>/dev/null || true
     rm "$marker"
+fi
+if [ -e ~/.local/state/m3e-desktop/kwi-override ]; then
+    flatpak override --user --unset-env=UNION_STYLE_NAME org.kde.kwi 2>/dev/null || true
+    rm ~/.local/state/m3e-desktop/kwi-override
 fi
 dropin=~/.config/systemd/user/plasma-plasmashell.service.d/menufix.conf
 if [ -e "$dropin" ]; then rm "$dropin"; systemctl --user daemon-reload; fi
