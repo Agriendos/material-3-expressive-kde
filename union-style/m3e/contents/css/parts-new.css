@@ -17,6 +17,15 @@ toolbutton {
         height: 20px;
     }
 
+    /* A hidden label still takes room, plus the gap beside it: icon-only buttons lose both, so the icon centres */
+    &[display="icon-only"] {
+        spacing: 0px;
+
+        &::part(text) {
+            width: 0px;
+        }
+    }
+
     &::part(placeholder) {
         color: var(--m3-on-surface-variant);
     }

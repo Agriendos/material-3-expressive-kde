@@ -12,12 +12,14 @@ closebutton {
     height: 24px;
     padding: 4px;
     border-radius: 12px;
+    spacing: 0px;  /* no gap beside the hidden label, so the icon centres */
 
     &::part(text) {
         width: 0px;
     }
 
     &::part(icon) {
+        layout-alignment: content center center 0;  /* not a button, so no Breeze rule centres it */
         width: 16px;
         height: 16px;
         icon-name: "window-close-symbolic";  /* plain ✕: tab-close is a full-colour page */
