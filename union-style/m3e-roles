@@ -42,28 +42,43 @@ T3_ROLES = {  # T3 role: Material role. Content is surface and everything round 
     "text": "onSurface", "toolbarForeground": "onSurface", "toolbarControlForeground": "onSurface",
     "textMuted": "onSurfaceVariant", "mutedForeground": "onSurfaceVariant", "placeholder": "onSurfaceVariant",
     "secondaryLabel": "onSurfaceVariant", "iconMuted": "onSurfaceVariant", "sidebarMutedForeground": "onSurfaceVariant",
-    "border": "outlineVariant", "toolbarBorder": "outlineVariant", "sidebarBorder": "outlineVariant", "input": "outline",
+    # toolbar and sidebar are set off by tone, not a line, so their border is their own colour
+    "border": "outlineVariant", "toolbarBorder": "surfaceContainer", "sidebarBorder": "surfaceContainer", "input": "outline",
     "secondary": "surfaceContainerHigh", "secondaryForeground": "onSurface", "muted": "surfaceContainerHigh",
     "toolbarControl": "surfaceContainerHigh", "toolbarControlHover": "surfaceContainerHighest",
     "accentSurface": "secondaryContainer", "accentSurfaceForeground": "onSecondaryContainer",
     "accent": "primary", "accentForeground": "onPrimary", "focus": "primary", "terminalCursor": "primary",
-    "messageAction": "primary", "messageActionForeground": "onPrimary",
+    "messageAction": "primary", "messageActionForeground": "onPrimary", "messageActionHover": "primaryDim",
     "messageSurface": "surfaceContainerHighest", "messageForeground": "onSurface",
     "codeBackground": "surfaceContainerLow", "codeForeground": "onSurface",
     "sidebar": "surfaceContainer", "sidebarForeground": "onSurface", "sidebarControlSurface": "surfaceContainerHigh",
     "sidebarRowHover": "surfaceContainerHigh", "sidebarRowActive": "secondaryContainer",
     "sidebarRowSelected": "secondaryContainer",
     "terminalBackground": "surface", "terminalForeground": "onSurface", "terminalSelection": "secondaryContainer",
+    "terminalScrollbar": "outlineVariant", "terminalScrollbarHover": "outline",
     "error": "error", "errorForeground": "onError", "errorSurface": "errorContainer",
+    "update": "tertiary", "updateForeground": "onTertiary", "updateSurface": "tertiaryContainer",
+    "searchMatchBackground": "tertiaryContainer", "searchMatchForeground": "onTertiaryContainer",
+    "searchMatchActiveBackground": "tertiary", "searchMatchActiveForeground": "onTertiary",
 }
+# shortcut: Material has no warning role, so warning is a fixed amber per mode; derive it from the palette if it clashes
+T3_WARNING = {"light": {"warning": "#7c5800", "warningForeground": "#ffffff", "warningSurface": "#ffdea6"},
+              "dark": {"warning": "#f0c06c", "warningForeground": "#412d00", "warningSurface": "#5c4300"}}
+T3_THEME = T3 / "m3e.json"
 if T3.is_dir():
     schemes = {mode: palette["schemes"][mode] for mode in ("light", "dark")}
     assert all(re.fullmatch("#[0-9a-fA-F]{6}", s[r]) for s in schemes.values() for r in T3_ROLES.values()), "bad colour"
     mode = "light" if palette["light"] else "dark"
-    files.append((T3 / "m3e.json", json.dumps({
-        "version": 1, "name": "Material 3 Expressive", "appearance": mode,
-        "colors": {k: schemes[mode][r] for k, r in T3_ROLES.items()},
-        "variants": {m: {k: s[r] for k, r in T3_ROLES.items()} for m, s in schemes.items()}}, indent=2) + "\n"))
+    variants = {m: {**{k: s[r] for k, r in T3_ROLES.items()}, **T3_WARNING[m]} for m, s in schemes.items()}
+    try:  # keep the theme's CSS (shape, type, motion), which is edited in T3 and not generated here
+        css = json.loads(T3_THEME.read_text()).get("css", "") if T3_THEME.exists() else ""
+    except (ValueError, AttributeError):  # not JSON, or JSON that is not an object
+        css = None
+        print(f"{T3_THEME} is not valid JSON: left as it is so its CSS is not lost", file=sys.stderr)
+    if css is not None:
+        files.append((T3_THEME, json.dumps({
+            "version": 1, "name": "Material 3 Expressive", "appearance": mode,
+            "colors": variants[mode], "variants": variants, **({"css": css} if css else {})}, indent=2) + "\n"))
 
 for path, text in files:
     tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")  # hook runs can overlap
@@ -86,3 +101,4 @@ if OUT.parent.is_dir() and 0 <= opacity <= 100 and re.fullmatch("#([0-9a-fA-F]{2
 if OUT.parent.is_dir():
     subprocess.run(["kwriteconfig6", "--file", "kdeglobals", "--group", "ColorEffects:Inactive",
                     "--key", "ChangeSelectionColor", "false"], check=True)
+
