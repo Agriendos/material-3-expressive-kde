@@ -2,3 +2,4 @@
 @import "/usr/share/union/styles/breeze/contents/css/style.css";
 @import "roles.css";
 @import "overrides.css";
+@import "parts-old.css";  /* Union up to 6.8; parts-new.css from 6.8.80 */

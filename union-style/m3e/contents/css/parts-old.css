@@ -1,0 +1,357 @@
+/*
+ * Rules that style a control's parts (indicators, handles, fills), in the syntax of Union up to 6.8:
+ * child elements ("> indicator") and icon-size/icon-color. Newer Union renamed these and logs parse
+ * errors on the old properties, so its twin is parts-new.css. Keep the two files in step.
+ */
+
+delaybutton > fill {
+    border: none;
+    border-radius: 16px;
+    background-color: var(--m3-secondary);
+}
+
+/* Standard icon button, size XS: 20dp icon */
+toolbutton {
+    icon-size: 20px;
+
+    & > .placeholder {
+        color: var(--m3-on-surface-variant);
+    }
+}
+
+/*
+ * Spin box buttons, in Qt Quick apps: icon buttons without Breeze's dividers. Widget apps ignore
+ * this: Union draws their arrows itself. Breeze styles each side, so each must be named here.
+ */
+spinbox > indicator,
+spinbox > indicator.decrease,
+spinbox > indicator.increase {
+    width: 24px;
+    border: none;
+    border-radius: 12px;
+    margin: 4px;
+    icon-color: var(--m3-on-surface-variant);
+
+    &:hovered {
+        border: none;
+        border-radius: 12px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-hover);
+        icon-color: var(--m3-primary);
+    }
+
+    &:pressed {
+        border: none;
+        border-radius: 8px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-press);
+        icon-color: var(--m3-primary);
+    }
+}
+
+/* The disabled state is on the spin box, not its buttons */
+spinbox:disabled > indicator,
+spinbox:disabled > indicator.decrease,
+spinbox:disabled > indicator.increase {
+    icon-color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+}
+
+/* Too narrow for side buttons: stacked arrows */
+spinbox.constrained > indicator,
+spinbox.constrained > indicator.decrease,
+spinbox.constrained > indicator.increase {
+    margin: 0px;
+    margin-right: 4px;
+
+    &:hovered,
+    &:pressed {
+        margin: 0px;
+        margin-right: 4px;
+        background: none;
+    }
+}
+
+/* Slider: Material's XS one at half size, so 8px track and 4 x 24px handle */
+slider,
+rangeslider {
+    border: none;
+    border-radius: 4px;
+    background-color: var(--m3-secondary-container);
+
+    & > fill {
+        border: none;
+        border-radius: 4px;
+        background-color: var(--m3-primary);
+    }
+
+    & > handle {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+        box-shadow: none;
+    }
+
+    &.horizontal {
+        height: 8px;
+
+        & > handle {
+            width: 12px;
+            height: 24px;
+            border-left: 4px solid var(--m3-surface-container);
+            border-right: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &.vertical {
+        width: 8px;
+
+        & > handle {
+            width: 24px;
+            height: 12px;
+            border-top: 4px solid var(--m3-surface-container);
+            border-bottom: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        & > fill {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+
+        & > handle {
+            background-color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+        }
+    }
+}
+
+slider.horizontal:pressed > handle,
+rangeslider.horizontal > handle:pressed {
+    background-color: var(--m3-primary);
+    border-left: 5px solid var(--m3-surface-container);
+    border-right: 5px solid var(--m3-surface-container);
+}
+
+slider.vertical:pressed > handle,
+rangeslider.vertical > handle:pressed {
+    background-color: var(--m3-primary);
+    border-top: 5px solid var(--m3-surface-container);
+    border-bottom: 5px solid var(--m3-surface-container);
+}
+
+/* Linear progress indicator: 4dp, full shape */
+progressbar {
+    border: none;
+    border-radius: 2px;
+    background-color: var(--m3-secondary-container);
+
+    & > track,
+    & > chunk {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+    }
+
+    &.horizontal {
+        height: 4px;
+    }
+
+    &.vertical {
+        width: 4px;
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        & > track,
+        & > chunk {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Checkbox: 18dp, 2dp corners and outline. Radio button: 20dp */
+checkbox,
+checkdelegate,
+radiobutton,
+radiodelegate {
+    & > indicator {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--m3-on-surface-variant);
+        border-radius: 2px;
+        background: none;
+    }
+
+    &:hovered > indicator {
+        border-color: var(--m3-on-surface);
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-primary);
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled > indicator,
+    &:checked:disabled > indicator {
+        border: 2px solid var(--m3-disabled-content);
+    }
+}
+
+checkbox,
+checkdelegate {
+    &:checked > indicator,
+    &.indeterminate > indicator {
+        background-color: var(--m3-primary);
+        background-image-mask-color: var(--m3-on-primary);
+    }
+
+    &:checked:disabled > indicator {
+        background-color: var(--m3-disabled-content);
+        background-image-mask-color: var(--m3-surface);
+    }
+}
+
+radiobutton,
+radiodelegate {
+    & > indicator {
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+    }
+
+    &:checked > indicator {
+        background-color: var(--m3-surface-container);
+        background-image-mask-color: var(--m3-primary);
+    }
+
+    &:checked:disabled > indicator {
+        background-image-mask-color: var(--m3-disabled-content);
+    }
+}
+
+/* Switch: Material's 52 x 32dp one at 5/8 size, to sit inside a KDE row */
+switch,
+switchdelegate {
+    & > indicator {
+        width: 32px;
+        height: 20px;
+        border: 1px solid var(--m3-outline);
+        border-radius: 10px;
+        background-color: var(--m3-surface-container-highest);
+
+        & > handle {
+            width: 10px;
+            height: 10px;
+            margin-left: 5px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--m3-outline);
+        }
+    }
+
+    &:hovered > indicator {
+        border-color: var(--m3-outline);
+
+        & > handle {
+            background-color: var(--m3-on-surface-variant);
+        }
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-primary);
+        background-color: var(--m3-primary);
+
+        & > handle {
+            width: 14px;
+            height: 14px;
+            margin-left: 3px;
+            margin-right: 3px;
+            border: none;
+            border-radius: 7px;
+            background-color: var(--m3-on-primary);
+        }
+    }
+
+    &:visual-focus > indicator {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled > indicator {
+        border-color: var(--m3-disabled-track);
+        background-color: var(--m3-disabled-track);
+
+        & > handle {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Keep a trailing switch in line with the arrows on neighbouring rows */
+itemdelegate switch {
+    padding-right: 6px;
+}
+
+/* On a selected row the usual primary track would vanish, so invert the switch */
+itemdelegate:highlighted switch,
+itemdelegate:pressed switch {
+    & > indicator {
+        border-color: var(--m3-on-primary);
+        background: none;
+
+        & > handle {
+            background-color: var(--m3-on-primary);
+        }
+    }
+
+    &:checked > indicator {
+        border-color: var(--m3-on-primary);
+        background-color: var(--m3-on-primary);
+
+        & > handle {
+            background-color: var(--m3-primary);
+        }
+    }
+
+    &:disabled > indicator {
+        opacity: 0.38;
+    }
+}
+
+
+/* Material has no scrollbar component: a bare full-shape thumb in its roles */
+scrollbar {
+    &.horizontal {
+        border: none;
+    }
+
+    &.vertical {
+        border: none;
+    }
+
+    & > handle {
+        border: none;
+        background-color: var(--m3-outline-variant);
+
+        &:hovered,
+        &:pressed {
+            border: none;
+            background-color: var(--m3-outline);
+        }
+    }
+
+    &.noninteractive > handle {
+        border: none;
+        background-color: var(--m3-outline-variant);
+    }
+}
