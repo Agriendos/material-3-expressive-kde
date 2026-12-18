@@ -1,0 +1,88 @@
+/*
+ * Material 3 Expressive for Spotify (spicetify). Colours come from color.ini, which
+ * ~/.local/bin/m3e-roles rewrites from the wallpaper. This file holds shape, type and motion only:
+ * keep it palette-independent (var(--spice-*), never hex).
+ */
+
+/* Colour: point Spotify's encore tokens at the Material roles, so its own components follow the wallpaper */
+:root,.encore-dark-theme,.encore-dark-theme .encore-base-set,.encore-light-theme,.encore-light-theme .encore-base-set{
+--background-base:var(--spice-main)!important;--background-highlight:var(--spice-highlight)!important;
+--background-press:var(--spice-highlight-elevated)!important;
+--background-elevated-base:var(--spice-main-elevated)!important;--background-elevated-highlight:var(--spice-highlight-elevated)!important;
+--background-elevated-press:var(--spice-highlight)!important;
+--background-tinted-base:color-mix(in srgb,var(--spice-text) 8%,transparent)!important;
+--background-tinted-highlight:color-mix(in srgb,var(--spice-text) 12%,transparent)!important;
+--background-tinted-press:color-mix(in srgb,var(--spice-text) 16%,transparent)!important;
+--text-base:var(--spice-text)!important;--text-subdued:var(--spice-subtext)!important;
+--text-bright-accent:var(--spice-button)!important;--essential-bright-accent:var(--spice-button)!important;
+--essential-base:var(--spice-text)!important;--essential-subdued:var(--spice-outline)!important;
+--decorative-base:var(--spice-text)!important;--decorative-subdued:var(--spice-outline-variant)!important}
+/* filled buttons (Play, Follow): primary with on-primary content */
+.encore-bright-accent-set{--background-base:var(--spice-button)!important;
+--background-highlight:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 8%)!important;
+--background-press:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 10%)!important;
+--background-elevated-base:var(--spice-button)!important;--background-elevated-highlight:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 8%)!important;
+--background-tinted-base:color-mix(in srgb,var(--spice-on-primary) 8%,transparent)!important;
+--background-tinted-highlight:color-mix(in srgb,var(--spice-on-primary) 12%,transparent)!important;
+--text-base:var(--spice-on-primary)!important;--text-subdued:var(--spice-on-primary)!important;
+--text-bright-accent:var(--spice-on-primary)!important;--essential-base:var(--spice-on-primary)!important;
+--decorative-subdued:var(--spice-on-primary)!important}
+/* the window behind the panels is surface-container, the panels surface, as in KDE */
+body,.Root__top-container{background-color:var(--spice-sidebar)!important}
+::selection{background-color:var(--spice-secondary-container);color:var(--spice-on-secondary-container)}
+
+/* Type: Google Sans Flex, as across the desktop */
+:root{--m3e-font:"Google Sans Flex","Google Sans",Roboto,system-ui,sans-serif;
+--encore-body-font-stack:var(--m3e-font)!important;--encore-title-font-stack:var(--m3e-font)!important;
+--encore-variable-font-stack:var(--m3e-font)!important}
+body,button,input,textarea{font-family:var(--m3e-font)!important}
+
+/* Shape: M3E corner scale. Panels 28px (extra-large), cards 16px, covers 12px, rows 16px */
+.Root__nav-bar,.Root__main-view,.Root__right-sidebar-peek,.Root__right-sidebar-overlayWrapper,.Root__right-sidebar-peekContent,
+.main-yourLibraryX-libraryContainer,.main-yourLibraryX-entryPoints{border-radius:28px!important}
+.main-card-card,[data-encore-id="card"]{border-radius:16px!important}
+[data-testid="cover-art-image"]{border-radius:12px!important}
+.main-trackList-trackListRow{border-radius:16px}
+.main-yourLibraryX-listItem{border-radius:16px!important}
+/* buttons: 20px, not a stadium, so the press morph shows */
+[data-encore-id="buttonPrimary"],[data-encore-id="buttonPrimary"]>*,[data-encore-id="buttonSecondary"],
+[data-encore-id="buttonTertiary"],[data-encore-id="chip"],.main-globalNav-searchInputContainer input{border-radius:20px!important}
+/* the big play button stays round, as the M3 FAB does at rest */
+[data-testid="play-button"],[data-testid="play-button"]>*,.main-playButton-PlayButton,
+.player-controls__buttons [data-testid="control-button-playpause"]{border-radius:999px!important}
+/* the button paints from its inner span, so the colour tokens go there */
+[data-testid="control-button-playpause"]>*{--background-base:var(--spice-button)!important;
+--background-highlight:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 8%)!important;
+--background-press:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 10%)!important;
+--text-base:var(--spice-on-primary)!important;--essential-base:var(--spice-on-primary)!important}
+.main-contextMenu-menu,[data-tippy-root] .main-contextMenu-menu,.GenericModal{border-radius:16px!important}
+.GenericModal{border-radius:28px!important}
+.main-contextMenu-menuItemButton{border-radius:12px!important}
+/* tooltips: M3 inverse colours */
+[data-encore-id="tooltip"],[data-tippy-root] [role="tooltip"]{border-radius:8px!important;
+background-color:var(--spice-text)!important;color:var(--spice-main)!important}
+
+/* Progress and volume: thicker M3 track, primary fill, round ends */
+.progress-bar{--fg-color:var(--spice-button)!important;--bg-color:var(--spice-surface-container-highest)!important;
+--progress-bar-height:6px!important;--progress-bar-radius:999px!important}
+
+/* Scrollbars: thin, primary-tinted pills */
+.os-scrollbar-handle{border-radius:999px!important;background:color-mix(in srgb,var(--spice-button) 30%,transparent)!important}
+.os-scrollbar-handle:hover{background:color-mix(in srgb,var(--spice-button) 58%,transparent)!important}
+
+/* Focus: M3 indicator, 3px outline 2px outside the shape */
+:focus-visible{outline:3px solid var(--spice-button)!important;outline-offset:2px!important}
+
+/* Motion: M3E springs (m3e kit). spatial = shape/scale, overshoots; effects = colour, never overshoots */
+:root{--m3e-sp-fast:linear(0,.084,.274,.496,.703,.87,.987,1.057,1.089,1.094,1.083,1.063,1.042,1.023,1.009,.999,.993,.991,.991,.993,.995,.997,1);
+--m3e-fx:linear(0,.144,.385,.594,.745,.845,.908,.947,.969,.983,.99,.995,1)}
+@media (prefers-reduced-motion:no-preference){
+[data-encore-id="buttonPrimary"],[data-encore-id="buttonPrimary"]>*,[data-encore-id="buttonSecondary"],[data-encore-id="chip"],
+.main-card-card,.main-trackList-trackListRow{transition:border-radius 350ms var(--m3e-sp-fast),scale 350ms var(--m3e-sp-fast),
+background-color 200ms var(--m3e-fx),color 200ms var(--m3e-fx)!important}
+/* press morph: rounded shape squashes toward a square, springs back */
+[data-encore-id="buttonPrimary"]:active,[data-encore-id="buttonPrimary"]:active>*,[data-encore-id="buttonSecondary"]:active,
+[data-encore-id="chip"]:active{border-radius:8px!important}
+.main-card-card:active{border-radius:8px!important}
+
+}

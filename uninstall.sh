@@ -3,6 +3,7 @@
 set -euo pipefail
 STATE=~/.local/state/m3e-desktop/previous
 TEAMS=~/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux
+SPICETIFY=$(command -v spicetify || echo ~/.spicetify/spicetify)
 
 if [ -e "$STATE" ]; then
     while IFS='|' read -r file group key new old; do
@@ -28,7 +29,7 @@ if [ -d ~/.local/share/union/styles/m3e ] && [[ $header =~ ^#[0-9a-fA-F]{8}$ ]];
 fi
 
 rm -rf ~/.local/share/union/styles/m3e ~/.local/share/union/styles/m3e-nightly ~/.local/share/plasma/desktoptheme/m3e ~/.local/share/kwin/effects/m3e_spring \
-    ~/.local/lib/m3e-qt-plugins "$TEAMS/themes/m3e"
+    ~/.local/lib/m3e-qt-plugins "$TEAMS/themes/m3e" ~/.t3/userdata/themes/m3e.json
 for v in 3 4; do
     css=~/.config/gtk-$v.0
     if [ -e "$css/gtk.css" ]; then sed -i --follow-symlinks "/^@import 'm3e\(-gtk4\)\?\.css';\$/d" "$css/gtk.css"; fi
@@ -50,6 +51,16 @@ if [ -e ~/.local/state/m3e-desktop/kwi-override ]; then
     flatpak override --user --unset-env=UNION_STYLE_NAME org.kde.kwi 2>/dev/null || true
     rm ~/.local/state/m3e-desktop/kwi-override
 fi
+saved=~/.local/state/m3e-desktop/spicetify-theme
+# put your spicetify theme back (spicetify's default if none was saved), unless you have changed it since
+if [ -x "$SPICETIFY" ] && [ "$("$SPICETIFY" config current_theme </dev/null)" = m3e ]; then
+    theme= scheme=
+    if [ -e "$saved" ]; then { read -r theme; read -r scheme; } < "$saved" || true; fi
+    "$SPICETIFY" config current_theme "$theme" color_scheme "$scheme" </dev/null >/dev/null
+    echo "Spotify: run \"$SPICETIFY apply\" to switch back to your theme"
+fi
+rm -f "$saved"
+rm -rf ~/.config/spicetify/Themes/m3e
 dropin=~/.config/systemd/user/plasma-plasmashell.service.d/menufix.conf
 if [ -e "$dropin" ]; then rm "$dropin"; systemctl --user daemon-reload; fi
 rm -f ~/.local/bin/m3e-roles "$STATE"

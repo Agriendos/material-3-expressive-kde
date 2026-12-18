@@ -17,15 +17,18 @@ Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colo
 | `spring` | Windows spring open | Yes |
 | `font` | Google Sans Flex as the system font, keeping your sizes. Downloaded from Google's font repository | Yes |
 | `teams` | Theme for Teams for Linux (Flatpak). A Teams update may break parts of it | No |
+| `spotify` | Theme for Spotify, through [spicetify](https://spicetify.app). Colours follow the wallpaper from Spotify's next start. A Spotify update may break parts of it | No |
+| T3 Code | When T3 Code is installed, the colour hook also writes a "Material 3 Expressive" theme for it, light and dark. Choose it once in T3 Code's appearance settings, or run `~/.t3/bin/t3 theme set m3e` | Automatic |
 | `menufix` | Stops two-line rows in panel menus being cut off, a Union bug. Compiled on your machine | No |
 
 ## Requirements
 
 - Plasma 6
 - For `app` and `menufix`: **Union**, KDE's new style engine (package `plasma-union` on Fedora). Only tried with 6.8. Kwi's nightly Flatpak bundles a newer Union, so `app` points it at `m3e-nightly`, the same style built on that newer Breeze
-- [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors), running: it makes the colours for `app`, `gtk` and `teams`
+- [kde-material-you-colors](https://github.com/luisbocanegra/kde-material-you-colors), running: it makes the colours for `app`, `gtk`, `teams` and `spotify`
 - Python 3.12 or newer
 - For `font`: `curl`
+- For `spotify`: [spicetify](https://spicetify.app), set up on Spotify (`spicetify backup apply` has run)
 - For `gtk`: KDE's GTK settings (`kde-gtk-config`), which most Plasma desktops have
 - For `menufix`: CMake, a C++ compiler and the Qt 6 development files (`qt6-qtbase-devel` on Fedora)
 
