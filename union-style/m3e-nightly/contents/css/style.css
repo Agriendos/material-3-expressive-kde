@@ -5,4 +5,5 @@
 @import "/app/share/union/styles/breeze/contents/css/style.css";
 @import "../../../m3e/contents/css/roles.css";
 @import "../../../m3e/contents/css/overrides.css";
+@import "../../../m3e/contents/css/parts-new.css";
 @import "nightly.css";

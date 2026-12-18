@@ -1,0 +1,612 @@
+/*
+ * Rules that style a control's parts (indicators, handles, fills), in the syntax of Union 6.8.80
+ * onwards: ::part(...) and part sizes/colours in place of icon-size/icon-color. Union up to 6.8 uses
+ * parts-old.css instead. Keep the two files in step.
+ */
+
+delaybutton::part(filled) {
+    border: none;
+    border-radius: 16px;
+    background-color: var(--m3-secondary);
+}
+
+/* Standard icon button, size XS: 20dp icon */
+toolbutton {
+    &::part(icon) {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* A hidden label still takes room, plus the gap beside it: icon-only buttons lose both, so the icon centres */
+    &[display="icon-only"] {
+        spacing: 0px;
+
+        &::part(text) {
+            width: 0px;
+        }
+    }
+
+    &::part(placeholder) {
+        color: var(--m3-on-surface-variant);
+    }
+}
+
+/*
+ * Spin box buttons, in Qt Quick apps: icon buttons without Breeze's dividers. Widget apps ignore
+ * this: Union draws their arrows itself. Breeze styles each side, so each must be named here.
+ */
+spinbox::part(decrease),
+spinbox::part(increase) {
+    width: 24px;
+    border: none;
+    border-radius: 12px;
+    margin: 4px;
+    color: var(--m3-on-surface-variant);
+
+    &:hovered {
+        border: none;
+        border-radius: 12px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-hover);
+        color: var(--m3-primary);
+    }
+
+    &:pressed {
+        border: none;
+        border-radius: 8px;
+        margin: 4px;
+        background-color: var(--m3-text-layer-press);
+        color: var(--m3-primary);
+    }
+}
+
+/* The disabled state is on the spin box, not its buttons */
+spinbox:disabled::part(decrease),
+spinbox:disabled::part(increase) {
+    color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+}
+
+/* Too narrow for side buttons: stacked arrows */
+spinbox.constrained::part(decrease),
+spinbox.constrained::part(increase) {
+    margin: 0px;
+    margin-right: 4px;
+
+    &:hovered,
+    &:pressed {
+        margin: 0px;
+        margin-right: 4px;
+        background: none;
+    }
+}
+
+/* Slider: Material's XS one at half size, so 8px track and 4 x 24px handle */
+slider,
+rangeslider {
+    border: none;
+    border-radius: 4px;
+    background-color: var(--m3-secondary-container);
+
+    &::part(filled) {
+        border: none;
+        border-radius: 4px;
+        background-color: var(--m3-primary);
+    }
+
+    &::part(handle),
+    &::part(first-handle),
+    &::part(second-handle) {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+        box-shadow: none;
+    }
+
+    &.horizontal {
+        height: 8px;
+
+        &::part(handle),
+        &::part(first-handle),
+        &::part(second-handle) {
+            width: 12px;
+            height: 24px;
+            border-left: 4px solid var(--m3-surface-container);
+            border-right: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &.vertical {
+        width: 8px;
+
+        &::part(handle),
+        &::part(first-handle),
+        &::part(second-handle) {
+            width: 24px;
+            height: 12px;
+            border-top: 4px solid var(--m3-surface-container);
+            border-bottom: 4px solid var(--m3-surface-container);
+        }
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        &::part(filled) {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+
+        &::part(handle),
+        &::part(first-handle),
+        &::part(second-handle) {
+            background-color: mix(var(--m3-surface-container), var(--m3-on-surface), 0.38);
+        }
+    }
+}
+
+slider.horizontal:pressed::part(handle),
+rangeslider.horizontal::part(first-handle):pressed,
+rangeslider.horizontal::part(second-handle):pressed {
+    background-color: var(--m3-primary);
+    border-left: 5px solid var(--m3-surface-container);
+    border-right: 5px solid var(--m3-surface-container);
+}
+
+slider.vertical:pressed::part(handle),
+rangeslider.vertical::part(first-handle):pressed,
+rangeslider.vertical::part(second-handle):pressed {
+    background-color: var(--m3-primary);
+    border-top: 5px solid var(--m3-surface-container);
+    border-bottom: 5px solid var(--m3-surface-container);
+}
+
+/* Linear progress indicator: 4dp, full shape */
+progressbar {
+    border: none;
+    border-radius: 2px;
+    background-color: var(--m3-secondary-container);
+
+    &::part(filled) {
+        border: none;
+        border-radius: 2px;
+        background-color: var(--m3-primary);
+    }
+
+    &.horizontal {
+        height: 4px;
+    }
+
+    &.vertical {
+        width: 4px;
+    }
+
+    &:disabled {
+        border: none;
+        background-color: var(--m3-disabled-track);
+
+        &::part(filled) {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Checkbox: 18dp, 2dp corners and outline. Radio button: 20dp */
+checkbox,
+checkdelegate,
+radiobutton,
+radiodelegate {
+    &::part(indicator) {
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--m3-on-surface-variant);
+        border-radius: 2px;
+        background: none;
+    }
+
+    &:hovered::part(indicator) {
+        border-color: var(--m3-on-surface);
+    }
+
+    &:checked::part(indicator) {
+        border-color: var(--m3-primary);
+    }
+
+    &:visual-focus::part(indicator) {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled::part(indicator),
+    &:checked:disabled::part(indicator) {
+        border: 2px solid var(--m3-disabled-content);
+    }
+}
+
+checkbox,
+checkdelegate {
+    &:checked::part(indicator),
+    &.indeterminate::part(indicator) {
+        background-color: var(--m3-primary);
+        background-image-mask-color: var(--m3-on-primary);
+    }
+
+    &:checked:disabled::part(indicator) {
+        background-color: var(--m3-disabled-content);
+        background-image-mask-color: var(--m3-surface);
+    }
+}
+
+radiobutton,
+radiodelegate {
+    &::part(indicator) {
+        width: 18px;
+        height: 18px;
+        border-radius: 9px;
+    }
+
+    &:checked::part(indicator) {
+        background-color: var(--m3-surface-container);
+        background-image-mask-color: var(--m3-primary);
+    }
+
+    &:checked:disabled::part(indicator) {
+        background-image-mask-color: var(--m3-disabled-content);
+    }
+}
+
+/* Switch: Material's 52 x 32dp one at 5/8 size, to sit inside a KDE row. Track and handle are sibling parts. */
+switch,
+switchdelegate {
+    &::part(track) {
+        width: 32px;
+        height: 20px;
+        border: 1px solid var(--m3-outline);
+        border-radius: 10px;
+        background-color: var(--m3-surface-container-highest);
+    }
+
+    &::part(handle) {
+        width: 10px;
+        height: 10px;
+        margin-left: 5px;
+        margin-right: 5px;
+        border: none;
+        border-radius: 5px;
+        background-color: var(--m3-outline);
+    }
+
+    &:hovered {
+        &::part(track) {
+            border-color: var(--m3-outline);
+        }
+
+        &::part(handle) {
+            background-color: var(--m3-on-surface-variant);
+        }
+    }
+
+    &:checked {
+        &::part(track) {
+            border-color: var(--m3-primary);
+            background-color: var(--m3-primary);
+        }
+
+        &::part(handle) {
+            width: 14px;
+            height: 14px;
+            margin-left: 3px;
+            margin-right: 3px;
+            border: none;
+            border-radius: 7px;
+            background-color: var(--m3-on-primary);
+        }
+    }
+
+    &:visual-focus::part(track) {
+        outline: var(--m3-focus-ring);
+    }
+
+    &:disabled {
+        &::part(track) {
+            border-color: var(--m3-disabled-track);
+            background-color: var(--m3-disabled-track);
+        }
+
+        &::part(handle) {
+            border: none;
+            background-color: var(--m3-disabled-content);
+        }
+    }
+}
+
+/* Keep a trailing switch in line with the arrows on neighbouring rows */
+itemdelegate switch {
+    padding-right: 6px;
+}
+
+/* On a selected row the usual primary track would vanish, so invert the switch */
+itemdelegate:highlighted switch,
+itemdelegate:pressed switch {
+    &::part(track) {
+        border-color: var(--m3-on-primary);
+        background: none;
+    }
+
+    &::part(handle) {
+        background-color: var(--m3-on-primary);
+    }
+
+    &:checked {
+        &::part(track) {
+            border-color: var(--m3-on-primary);
+            background-color: var(--m3-on-primary);
+        }
+
+        &::part(handle) {
+            background-color: var(--m3-primary);
+        }
+    }
+
+    &:disabled {
+        &::part(track),
+        &::part(handle) {
+            opacity: 0.38;
+        }
+    }
+}
+
+/* Material has no scrollbar component: a bare full-shape thumb in its roles */
+scrollbar {
+    &.horizontal {
+        border: none;
+    }
+
+    &.vertical {
+        border: none;
+    }
+
+    &::part(handle) {
+        border: none;
+        background-color: var(--m3-outline-variant);
+
+        &:hovered,
+        &:pressed {
+            border: none;
+            background-color: var(--m3-outline);
+        }
+    }
+
+    &.noninteractive::part(handle) {
+        border: none;
+        background-color: var(--m3-outline-variant);
+    }
+}
+
+/*
+ * Text and icons are their own parts now, and Breeze colours them directly, so overrides.css's
+ * "color" on a control no longer reaches them. The same colours, in the same order, on the parts.
+ */
+button,
+roundbutton,
+delaybutton,
+toolbutton.raised {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-secondary-container);
+    }
+
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+button.default {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-primary);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+button.flat,
+roundbutton.flat {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-primary);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+toolbutton {
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary-container);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+textfield,
+textarea,
+spinbox,
+searchfield,
+combobox,
+combobox.editable {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem {
+    &:pressed,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-primary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+menuitem {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface);
+    }
+
+    &:pressed,
+    &.with-submenu:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+menubaritem {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    &:hovered,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary-container);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+tabbutton {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    &:hovered {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:checked,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-primary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+tabbutton.immutable {
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-primary);
+        }
+    }
+}
+
+dialog {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    .header {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+}
+
+tooltip::part(text) {
+    color: var(--m3-inverse-on-surface);
+}
