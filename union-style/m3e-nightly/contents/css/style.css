@@ -1,0 +1,8 @@
+/*
+ * For nightly Flatpaks (Kwi) that bundle a newer Union than the runtime: it needs the Breeze rules
+ * shipped beside it in /app, or icon-only buttons draw their labels. Colours and changes come from m3e.
+ */
+@import "/app/share/union/styles/breeze/contents/css/style.css";
+@import "../../../m3e/contents/css/roles.css";
+@import "../../../m3e/contents/css/overrides.css";
+@import "nightly.css";

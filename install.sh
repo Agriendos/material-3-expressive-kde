@@ -65,11 +65,13 @@ add_import() {  # KDE owns gtk.css and only appends its own import, so ours can 
 for part in "$@"; do
     case $part in
         app)
-            if [ -d ~/.local/share/union/styles/m3e ]; then
-                union-styletool update --force "$PWD/union-style/m3e"
-            else
-                union-styletool install "$PWD/union-style/m3e"
-            fi
+            for style in m3e m3e-nightly; do
+                if [ -d ~/.local/share/union/styles/$style ]; then
+                    union-styletool update --force "$PWD/union-style/$style"
+                else
+                    union-styletool install "$PWD/union-style/$style"
+                fi
+            done
             set_key kdeglobals ColorEffects:Inactive ChangeSelectionColor false
             set_key kdeglobals KDE unionStyle m3e
             set_key kdeglobals KDE widgetStyle Union
@@ -77,6 +79,11 @@ for part in "$@"; do
             if command -v flatpak >/dev/null && ! grep -qF 'xdg-data/union' <<<"$(flatpak override --user --show)"; then  # not piped: grep -q can SIGPIPE it
                 flatpak override --user --filesystem=xdg-data/union:ro
                 mkdir -p "${STATE%/*}"; touch "${STATE%/*}/flatpak-override"  # so uninstall.sh removes only what it added
+            fi
+            # Kwi's nightly Flatpak bundles a newer Union, which needs m3e-nightly
+            if flatpak info org.kde.kwi >/dev/null 2>&1 && ! grep -q UNION_STYLE_NAME <<<"$(flatpak override --user --show org.kde.kwi)"; then
+                flatpak override --user --env=UNION_STYLE_NAME=m3e-nightly org.kde.kwi
+                mkdir -p "${STATE%/*}"; touch "${STATE%/*}/kwi-override"
             fi ;;
         plasma)
             python3 plasma-style/build.py ~/.local/share/plasma/desktoptheme/m3e

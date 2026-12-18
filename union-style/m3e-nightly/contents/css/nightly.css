@@ -1,0 +1,10 @@
+/* Newer Union draws a label on every button and each style must hide it; Breeze misses Kwi's tab close button */
+closebutton[display="icon-only"]::part(text) {
+    visibility: hidden;
+}
+
+/* Newer Union has no icon-size: overrides.css's 20dp toolbutton icon, in its new form */
+toolbutton::part(icon) {
+    width: 20px;
+    height: 20px;
+}
