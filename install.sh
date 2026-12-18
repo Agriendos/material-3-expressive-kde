@@ -1,5 +1,5 @@
 #!/bin/bash
-# Install for this user: ./install.sh [app] [plasma] [gtk] [spring] [font] [teams] [menufix]
+# Install for this user: ./install.sh [app] [plasma] [gtk] [spring] [font] [teams] [spotify] [menufix]
 # With no arguments: app plasma gtk spring font. Run again to update. Undo everything: ./uninstall.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -7,6 +7,7 @@ die() { echo "$*" >&2; exit 1; }
 STATE=~/.local/state/m3e-desktop/previous
 TEAMS=~/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux
 FONT=~/.local/share/fonts/m3e/GoogleSansFlex.ttf
+SPICETIFY=$(command -v spicetify || echo ~/.spicetify/spicetify)  # its installer puts it in ~/.spicetify
 # Pinned to one commit of Google's font repository, and checked, so the download can't change under us
 FONT_URL='https://raw.githubusercontent.com/google/fonts/fa826bb2a3e26df8c1bee99351fc0d039aeed7d2/ofl/googlesansflex/GoogleSansFlex%5BROND,opsz,slnt,wdth,wght%5D.ttf'
 FONT_SHA256=a9ac770798857d5e8ac593ced42b22e40a7c08cec98319f92b0eccc2783a77ba
@@ -26,16 +27,18 @@ for part in "$@"; do
         font) need+=(curl sha256sum fc-cache) ;;
         teams) colours=1
              [ -d "$TEAMS" ] || die "teams: start Teams for Linux (Flatpak) once first" ;;
+        spotify) colours=1
+             [ -x "$SPICETIFY" ] || die "spotify: install spicetify first (spicetify.app)" ;;
         menufix) need+=(cmake c++ systemctl)
              [ -d /usr/share/union ] || die "menufix: Union is not installed"
              [ -x /usr/bin/plasmashell ] || die "menufix: /usr/bin/plasmashell not found" ;;
-        *) die "Unknown part: $part. Choose from: app plasma gtk spring font teams menufix" ;;
+        *) die "Unknown part: $part. Choose from: app plasma gtk spring font teams spotify menufix" ;;
     esac
 done
 for cmd in "${need[@]}"; do command -v "$cmd" >/dev/null || die "Missing command: $cmd"; done
 python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || die "Python 3.12 or newer is needed"
 [ -z "$colours" ] || [ -e "/tmp/kde-material-you-colors-$(id -un).json" ] || die "Start kde-material-you-colors first: the colours come from it"
-font_download= build=
+font_download= build= spotify_apply=
 trap 'rm -rf "$font_download" "$build"' EXIT  # one trap: a second would replace the first
 if [[ " $* " == *" font "* && ! -e $FONT ]]; then  # download now, so a failed download changes nothing
     font_download=$(mktemp)
@@ -119,6 +122,15 @@ for part in "$@"; do
             else
                 echo '{ "appearance": { "cssName": "custom:m3e", "followSystemTheme": true } }' > "$TEAMS/config.json"
             fi ;;
+        spotify)
+            install -Dm 644 spotify-theme/user.css ~/.config/spicetify/Themes/m3e/user.css
+            theme=$("$SPICETIFY" config current_theme </dev/null)
+            if [ "$theme" != m3e ]; then  # remember your theme once, for uninstall.sh
+                mkdir -p "${STATE%/*}"
+                printf '%s\n%s\n' "$theme" "$("$SPICETIFY" config color_scheme </dev/null)" > "${STATE%/*}/spicetify-theme"
+            fi
+            "$SPICETIFY" config current_theme m3e color_scheme m3e </dev/null >/dev/null
+            spotify_apply=1 ;;
         menufix)
             build=$(mktemp -d)
             cmake -S menu-fix -B "$build" -DCMAKE_BUILD_TYPE=Release >/dev/null
@@ -146,4 +158,5 @@ So the colours follow your wallpaper, set the "on change hook" of kde-material-y
    If you already have a hook, join them with " & ". Don't use ";".
 END
 fi
+[ -z "$spotify_apply" ] || echo "Spotify: run \"$SPICETIFY apply\" (it restarts Spotify)"
 echo "Log out and back in to see everything."
