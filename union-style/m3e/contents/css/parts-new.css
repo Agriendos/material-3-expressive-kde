@@ -383,7 +383,230 @@ scrollbar {
     }
 }
 
-/* Text is its own part now: overrides.css's tooltip colour no longer reaches it */
+/*
+ * Text and icons are their own parts now, and Breeze colours them directly, so overrides.css's
+ * "color" on a control no longer reaches them. The same colours, in the same order, on the parts.
+ */
+button,
+roundbutton,
+delaybutton,
+toolbutton.raised {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-secondary-container);
+    }
+
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+button.default {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-primary);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+button.flat,
+roundbutton.flat {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-primary);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+toolbutton {
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary-container);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+textfield,
+textarea,
+spinbox,
+searchfield,
+combobox,
+combobox.editable {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface);
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+itemdelegate,
+checkdelegate,
+radiodelegate,
+switchdelegate,
+swipedelegate,
+itemviewitem {
+    &:pressed,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-primary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+menuitem {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface);
+    }
+
+    &:pressed,
+    &.with-submenu:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+menubaritem {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    &:hovered,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-secondary-container);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+tabbutton {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    &:hovered {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:pressed {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+
+    &:checked,
+    &:highlighted {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-primary);
+        }
+    }
+
+    &:disabled {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-disabled-content);
+        }
+    }
+}
+
+tabbutton.immutable {
+    &:checked {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-primary);
+        }
+    }
+}
+
+dialog {
+    &::part(text),
+    &::part(icon) {
+        color: var(--m3-on-surface-variant);
+    }
+
+    .header {
+        &::part(text),
+        &::part(icon) {
+            color: var(--m3-on-surface);
+        }
+    }
+}
+
 tooltip::part(text) {
     color: var(--m3-inverse-on-surface);
 }
