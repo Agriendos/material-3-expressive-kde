@@ -25,7 +25,7 @@ fi
 key() { kreadconfig6 --file "$1" --group "$2" --key "$3"; }
 is() { [ "$1" = "$2" ] || { echo "FAILED: expected '$2', got '$1'"; exit 1; }; }
 TEAMS=~/.var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux
-mkdir -p "$TEAMS" ~/.config/gtk-3.0
+mkdir -p "$TEAMS" ~/.config/gtk-3.0 ~/.t3/userdata/themes
 echo "@import 'colors.css';" > ~/dotfile.css
 ln -s ~/dotfile.css ~/.config/gtk-3.0/gtk.css
 kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Breeze
@@ -61,6 +61,11 @@ is "$(grep -c "m3e.css" ~/.config/gtk-3.0/gtk.css)" 1
 grep -q -- '--m3-primary' "$TEAMS/themes/m3e/theme.css"
 grep -q '^button  *= [0-9a-f]\{6\}$' ~/.config/spicetify/Themes/m3e/color.ini
 is "$(spicetify config current_theme)" m3e
+t3_css() { python3 -c 'import json, os; print(json.load(open(os.path.expanduser("~/.t3/userdata/themes/m3e.json")))["css"])'; }
+is "$(t3_css)" "$(cat t3-theme/theme.css)"
+sed -i 's|"css": "/\* m3e-desktop:|"css": "/* mine:|' ~/.t3/userdata/themes/m3e.json
+./install.sh gtk  # your own CSS survives an update
+[[ $(t3_css) == "/* mine:"* ]]
 [ -e ~/.local/share/union/styles/m3e/contents/css/overrides.css ] && [ -e ~/.local/lib/m3e-qt-plugins/styles/menufix.so ]
 
 ./uninstall.sh

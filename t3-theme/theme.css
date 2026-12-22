@@ -1,0 +1,76 @@
+/* m3e-desktop: ./install.sh replaces this CSS. To keep your own edits, delete this line. */
+/*
+ * Material 3 Expressive for T3 Code: shape, type and motion only. The colours are the theme's
+ * roles, which m3e-roles writes from the wallpaper, so use T3's variables here, never hex.
+ */
+
+/* T3 works most corners out from these two, which keeps joined buttons right */
+:root {
+    --radius: .75rem !important;
+    --control-radius: 1rem !important;
+    --m3e-spring: 350ms linear(0,.084,.274,.496,.703,.87,.987,1.057,1.089,1.094,1.083,1.063,1.042,1.023,1.009,.999,.993,.991,.991,.993,.995,.997,1);
+    --m3e-fade: 200ms linear(0,.144,.385,.594,.745,.845,.908,.947,.969,.983,.99,.995,1);
+}
+body, button, input, textarea, .composer-tiptap {
+    font-family: "Google Sans Flex", "Google Sans", Roboto, system-ui, sans-serif;
+}
+
+/* Buttons: flat, and pressing squares them off */
+[data-slot="button"]:active,
+[data-slot="sidebar-menu-button"]:active {
+    --control-radius: .5rem !important;
+}
+[data-slot="button"]:not(:focus-visible) {
+    box-shadow: none !important;
+}
+
+/* Sidebar: pill rows and tonal icon buttons, such as New thread */
+[data-sidebar-row],
+[data-slot="sidebar-menu-button"] {
+    border-radius: var(--control-radius) !important;
+}
+[data-sidebar-row]:active {
+    border-radius: .5rem !important;
+}
+[data-sidebar-row]:not(:focus-visible, [data-thread-move-over]) {
+    box-shadow: none !important; /* light mode draws a line round the open thread */
+}
+[data-slot="sidebar"] [data-slot="sidebar-menu-button"][data-size="icon"]:not(:hover, :active, [data-active="true"]) {
+    background-color: var(--sidebar-control-surface);
+}
+[data-slot="sidebar"] div:has(> input[type="search"]),
+[data-slot="sidebar"] div:has(> [data-slot] > input[type="search"]) {
+    border-radius: 1rem;
+    background-color: var(--sidebar-control-surface);
+}
+
+/* Chat */
+[data-user-message-bubble] {
+    border-radius: 1.25rem 1.25rem .5rem 1.25rem !important;
+}
+.chat-markdown-codeblock {
+    border-radius: 1rem !important;
+}
+
+/* Pop-ups: T3 works out their outer, footer and row corners from --radius */
+[data-slot="menu-popup"],
+[data-slot="select-popup"],
+[data-slot="popover-popup"] {
+    --radius: 1rem;
+}
+[data-slot="dialog-popup"] {
+    --radius: 1.25rem; /* 28px outside */
+}
+
+::-webkit-scrollbar-thumb,
+[data-slot="scroll-area-thumb"] {
+    border-radius: 999px !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-slot="button"],
+    [data-slot="sidebar-menu-button"],
+    [data-sidebar-row] {
+        transition: border-radius var(--m3e-spring), scale var(--m3e-spring), background-color var(--m3e-fade), color var(--m3e-fade), opacity var(--m3e-fade) !important;
+    }
+}
