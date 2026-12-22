@@ -18,7 +18,7 @@ Material shapes and colour roles for Plasma 6, kept at KDE's compact sizes. Colo
 | `font` | Google Sans Flex as the system font, keeping your sizes. Downloaded from Google's font repository | Yes |
 | `teams` | Theme for Teams for Linux (Flatpak). A Teams update may break parts of it | No |
 | `spotify` | Theme for Spotify, through [spicetify](https://spicetify.app). Colours follow the wallpaper from Spotify's next start. A Spotify update may break parts of it | No |
-| T3 Code | When T3 Code is installed, the colour hook also writes a "Material 3 Expressive" theme for it, light and dark. Choose it once in T3 Code's appearance settings, or run `~/.t3/bin/t3 theme set m3e` | Automatic |
+| T3 Code | When T3 Code is installed, the colour hook also writes a "Material 3 Expressive" theme for it, light and dark, and `install.sh` adds its shapes, font and motion (`t3-theme/theme.css`), keeping any CSS you wrote yourself. Choose it once in T3 Code's appearance settings, or run `~/.t3/bin/t3 theme set m3e` | Automatic |
 | `menufix` | Stops two-line rows in panel menus being cut off, a Union bug. Compiled on your machine | No |
 
 ## Requirements

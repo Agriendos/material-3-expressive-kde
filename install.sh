@@ -49,7 +49,7 @@ fi
 # Full copies of every settings file this may change. uninstall.sh doesn't need them: they are a safety net
 BACKUP=~/.local/share/m3e-desktop/backups/$(date +%Y-%m-%d-%H%M%S-%N)
 mkdir -p "$BACKUP"; chmod 700 "$BACKUP"  # the Teams config can hold private settings
-for file in .config/{kdeglobals,kwinrc,plasmarc} .config/gtk-{3,4}.0/gtk.css "${TEAMS#"$HOME"/}/config.json"; do
+for file in .config/{kdeglobals,kwinrc,plasmarc} .config/gtk-{3,4}.0/gtk.css "${TEAMS#"$HOME"/}/config.json" .t3/userdata/themes/m3e.json; do
     if [ -e ~/"$file" ]; then (cd ~ && cp -L --preserve=mode,timestamps --parents "$file" "$BACKUP/"); fi
 done
 echo "Settings files backed up to $BACKUP"
@@ -144,6 +144,21 @@ done
 if [ -n "$colours" ]; then
     install -Dm 755 union-style/m3e-roles ~/.local/bin/m3e-roles
     ~/.local/bin/m3e-roles || echo "The colours could not be written (see above). Fix that, then run this again." >&2
+    # T3 Code's shape and type. Only fills in missing CSS or updates ours: CSS without the marker is yours
+    T3_THEME=~/.t3/userdata/themes/m3e.json
+    if [ -e "$T3_THEME" ]; then
+        python3 - "$T3_THEME" t3-theme/theme.css <<'END' || echo "T3 Code's theme CSS could not be written (see above)" >&2
+import json, os, sys
+path, css = sys.argv[1], open(sys.argv[2]).read()
+theme = json.load(open(path))
+if not theme.get("css") or theme["css"].startswith("/* m3e-desktop:"):
+    with open(path + ".tmp", "w") as f:
+        json.dump({**theme, "css": css}, f, indent=2)
+    os.replace(path + ".tmp", path)  # atomic: T3 never reads a half-written file
+else:
+    print("T3 Code: kept your own theme CSS")
+END
+    fi
 fi
 if [ -e ~/.config/gtk-3.0/m3e-roles.css ]; then
     add_import ~/.config/gtk-3.0/gtk.css "@import 'm3e.css';"
