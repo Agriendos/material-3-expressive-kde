@@ -89,6 +89,16 @@ This also undoes any other changes made to those files since. Log out and back i
 - After a big Qt update, run `./install.sh menufix` again if two-line menu rows are cut off.
 - Buttons in Plasma's own pop-ups have 8px corners, not pills, because Plasma draws its checkboxes with the same frame.
 
+## On-purpose differences from Material
+
+Sizes, corners and colours follow Google's [token files](https://github.com/androidx/androidx/tree/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens). These differ by choice, so don't "fix" them:
+
+- Touch sizes are scaled to KDE's 32px rows: switches to 5/8, sliders to 1/2, tabs to 32px high.
+- Selected list rows are primary, not secondary-container: many KDE apps draw their own text on them, readable only on primary.
+- Icon buttons that are switched on get a secondary-container background, not just a primary icon, so they stand out with coloured icons too.
+- Every text field looks like a search bar, because KDE's search boxes can't be told apart from other fields.
+- Focus rings are 2px, not 3px, in KDE and GTK apps, to fit the compact sizes.
+
 ## Changing it
 
 - App style: `union-style/m3e/contents/css/overrides.css`

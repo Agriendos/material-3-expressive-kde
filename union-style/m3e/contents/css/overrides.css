@@ -378,15 +378,15 @@ dock graphicsview itemviewitem:active-focus:highlighted {
     background-color: var(--m3-secondary-container);
 }
 
-/* Menu: surface-container, 4dp corners, state layers instead of borders */
+/* Expressive menu: surface-container-low, 16dp corners, 12dp state layers instead of borders */
 menu {
     border: none;
-    border-radius: 4px;
-    background-color: var(--m3-surface-container);
+    border-radius: 16px;
+    background-color: var(--m3-surface-container-low);
 }
 
 menuitem {
-    border-radius: 4px;
+    border-radius: 12px;
     color: var(--m3-on-surface);
 
     &:hovered,

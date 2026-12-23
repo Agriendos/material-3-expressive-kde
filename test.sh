@@ -71,6 +71,7 @@ sed -i 's|"css": "/\* m3e-desktop:|"css": "/* mine:|' ~/.t3/userdata/themes/m3e.
 ./uninstall.sh
 is "$(key kdeglobals KDE widgetStyle)" Breeze
 is "$(key kdeglobals KDE unionStyle)" ""
+grep -qF '"css": "/* mine:' ~/.local/share/m3e-desktop/backups/t3-theme-with-your-css.json  # your own CSS is not lost
 is "$(key kdeglobals General font)" "$font_before"
 is "$(key kdeglobals General toolBarFont | cut -d, -f1-2)" "Noto Sans,11"
 is "$(flatpak override --user --show | grep -c xdg-data/union || true)" 0

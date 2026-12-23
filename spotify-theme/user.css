@@ -55,15 +55,15 @@ body,button,input,textarea{font-family:var(--m3e-font)!important}
 --background-highlight:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 8%)!important;
 --background-press:color-mix(in srgb,var(--spice-button),var(--spice-on-primary) 10%)!important;
 --text-base:var(--spice-on-primary)!important;--essential-base:var(--spice-on-primary)!important}
-.main-contextMenu-menu,[data-tippy-root] .main-contextMenu-menu,.GenericModal{border-radius:16px!important}
+.main-contextMenu-menu{border-radius:16px!important;background-color:var(--spice-card)!important}
 .GenericModal{border-radius:28px!important}
 .main-contextMenu-menuItemButton{border-radius:12px!important}
 /* tooltips: M3 inverse colours */
-[data-encore-id="tooltip"],[data-tippy-root] [role="tooltip"]{border-radius:8px!important;
+[data-encore-id="tooltip"],[data-tippy-root] [role="tooltip"]{border-radius:4px!important;
 background-color:var(--spice-text)!important;color:var(--spice-main)!important}
 
 /* Progress and volume: thicker M3 track, primary fill, round ends */
-.progress-bar{--fg-color:var(--spice-button)!important;--bg-color:var(--spice-surface-container-highest)!important;
+.progress-bar{--fg-color:var(--spice-button)!important;--bg-color:var(--spice-secondary-container)!important;
 --progress-bar-height:6px!important;--progress-bar-radius:999px!important}
 
 /* Scrollbars: thin, primary-tinted pills */
@@ -84,5 +84,4 @@ background-color 200ms var(--m3e-fx),color 200ms var(--m3e-fx)!important}
 [data-encore-id="buttonPrimary"]:active,[data-encore-id="buttonPrimary"]:active>*,[data-encore-id="buttonSecondary"]:active,
 [data-encore-id="chip"]:active{border-radius:8px!important}
 .main-card-card:active{border-radius:8px!important}
-
 }
