@@ -11,10 +11,10 @@ from pathlib import Path
 SRC = Path(f"/tmp/kde-material-you-colors-{getpass.getuser()}.json")
 OUT = Path.home() / ".local/share/union/styles/m3e/contents/css/roles.css"
 ROLES = {"secondaryContainer": "secondary-container", "onSecondaryContainer": "on-secondary-container",
-         "onSecondary": "on-secondary", "outlineVariant": "outline-variant",
+         "onSecondary": "on-secondary", "outlineVariant": "outline-variant", "surfaceContainerLow": "surface-container-low",
          "inverseSurface": "inverse-surface", "inverseOnSurface": "inverse-on-surface"}
 GTK_ROLES = ["primary", "onPrimary", "secondary", "onSecondary", "secondaryContainer", "onSecondaryContainer",
-             "onSurface", "onSurfaceVariant", "surfaceContainerHighest", "outline", "outlineVariant"]
+             "onSurface", "onSurfaceVariant", "surfaceContainerLow", "surfaceContainerHighest", "outline", "outlineVariant", "error", "onError"]
 TEAMS = Path.home() / ".var/app/com.github.IsmaelMartinez.teams_for_linux/config/teams-for-linux/themes/m3e"
 TEAMS_ROLES = [*GTK_ROLES, "surface", "surfaceContainer", "surfaceContainerHigh"]
 

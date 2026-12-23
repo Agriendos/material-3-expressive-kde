@@ -134,7 +134,6 @@ html[class*="fui-"] { /* the Calendar is an Outlook page with its theme on <html
 }
 
 /* Pop-ups sit on surface-container-high */
-.fui-MenuPopover,
 .fui-PopoverSurface,
 .fui-DialogSurface {
     --colorNeutralBackground1: var(--m3-surface-container-high);
@@ -143,10 +142,16 @@ html[class*="fui-"] { /* the Calendar is an Outlook page with its theme on <html
 .fui-DialogSurface {
     --borderRadiusXLarge: 28px;
 }
+/* Expressive menu, as in the app style */
+.fui-MenuPopover {
+    --colorNeutralBackground1: var(--m3-surface-container-low);
+    --colorNeutralBackground1Hover: var(--m3-surface-container-high);
+    border-radius: 16px !important;
+}
 
 /* Older dialogs, such as "Invite people to join you" in a meeting, have fixed colours and fonts */
 .ui-dialog__overlay {
-    background-color: rgb(0 0 0 / 50%) !important;
+    background-color: rgb(0 0 0 / 32%) !important;
 }
 .ui-dialog {
     --colorNeutralBackground1: var(--m3-surface-container-high);

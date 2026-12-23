@@ -12,6 +12,9 @@
  */
 button:not(.minimize):not(.maximize):not(.close) {
     border-radius: 16px;
+    /* Material's fast expressive springs, as curves. GTK drops them when animations are off */
+    transition: border-radius 350ms cubic-bezier(0.42, 1.67, 0.21, 0.9),
+        background 150ms cubic-bezier(0.31, 0.94, 0.34, 1), color 150ms cubic-bezier(0.31, 0.94, 0.34, 1);
 }
 button:not(.minimize):not(.maximize):not(.close):checked {
     border-radius: 12px;
@@ -47,6 +50,19 @@ button.text-button:not(.pill) {
 }
 button.destructive-action {
     border-color: transparent;
+    box-shadow: none;
+    background: @m3_error;
+    color: @m3_on_error;
+}
+button.destructive-action:hover {
+    background: mix(@m3_error, @m3_on_error, 0.08);
+}
+button.destructive-action:active {
+    background: mix(@m3_error, @m3_on_error, 0.1);
+}
+button.destructive-action:disabled {
+    background: alpha(@m3_on_surface, 0.1);
+    color: alpha(@m3_on_surface, 0.38);
 }
 
 /* Filled button: the dialog's default action */
@@ -108,8 +124,8 @@ spinbutton:not(.vertical) {
     color: @m3_on_surface;
 }
 entry {
-    padding-left: 10px;
-    padding-right: 10px;
+    padding-left: 16px; /* text starts where the round end stops */
+    padding-right: 16px;
 }
 entry:focus,
 spinbutton:focus:not(.vertical) {
@@ -245,8 +261,11 @@ switch:disabled {
 switch:disabled slider {
     background: alpha(@m3_on_surface, 0.38);
 }
+switch:checked:disabled slider {
+    background: @theme_base_color_breeze;
+}
 
-/* Slider: 8px track and a 4 x 24px handle */
+/* Slider: 8px track and a 4 x 24px handle with a gap each side, 2px wide while pressed */
 scale trough {
     min-width: 8px;
     min-height: 8px;
@@ -263,7 +282,7 @@ scale highlight {
 scale slider {
     border: none;
     border-radius: 2px;
-    box-shadow: none;
+    box-shadow: 0 0 0 4px @theme_bg_color_breeze;
     background: @m3_primary;
 }
 scale.horizontal slider {
@@ -275,6 +294,14 @@ scale.vertical slider {
     min-width: 24px;
     min-height: 4px;
     margin: 0 -8px;
+}
+scale.horizontal slider:active {
+    min-width: 2px;
+    margin: -8px 1px;
+}
+scale.vertical slider:active {
+    min-height: 2px;
+    margin: 1px -8px;
 }
 scale:disabled trough {
     background: alpha(@m3_on_surface, 0.12);

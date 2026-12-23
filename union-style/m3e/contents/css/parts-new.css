@@ -192,9 +192,10 @@ progressbar {
     }
 }
 
-/* Checkbox: 18dp, 2dp corners and outline. Radio button: 20dp */
+/* Checkbox: 18dp, 2dp corners and outline. Radio button: the same 18px, not Material's 20dp. Menus have both */
 checkbox,
 checkdelegate,
+menuitem,
 radiobutton,
 radiodelegate {
     &::part(indicator) {
@@ -224,7 +225,8 @@ radiodelegate {
 }
 
 checkbox,
-checkdelegate {
+checkdelegate,
+menuitem {
     &:checked::part(indicator),
     &.indeterminate::part(indicator) {
         background-color: var(--m3-primary);
@@ -238,7 +240,8 @@ checkdelegate {
 }
 
 radiobutton,
-radiodelegate {
+radiodelegate,
+menuitem.exclusive {
     &::part(indicator) {
         width: 18px;
         height: 18px;
@@ -303,6 +306,15 @@ switchdelegate {
         }
     }
 
+    /* Material's handle grows while pressed: 28dp of the 32dp track */
+    &:pressed::part(handle) {
+        width: 18px;
+        height: 18px;
+        margin-left: 1px;
+        margin-right: 1px;
+        border-radius: 9px;
+    }
+
     &:visual-focus::part(track) {
         outline: var(--m3-focus-ring);
     }
@@ -317,6 +329,10 @@ switchdelegate {
             border: none;
             background-color: var(--m3-disabled-content);
         }
+    }
+
+    &:checked:disabled::part(handle) {
+        background-color: var(--m3-surface);
     }
 }
 

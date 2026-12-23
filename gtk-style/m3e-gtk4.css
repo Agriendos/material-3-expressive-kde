@@ -23,10 +23,33 @@
 @define-color accent_color @m3_primary;
 @define-color accent_bg_color @m3_primary;
 @define-color accent_fg_color @m3_on_primary;
+@define-color destructive_color @m3_error;
+@define-color destructive_bg_color @m3_error;
+@define-color destructive_fg_color @m3_on_error;
+@define-color error_color @m3_error;
+@define-color error_bg_color @m3_error;
+@define-color error_fg_color @m3_on_error;
 
 button:focus-visible {
     outline: 2px solid @m3_secondary;
     outline-offset: -2px;
+}
+
+/* Number boxes: text lines up with other fields, except in libadwaita's spin rows, which have no frame */
+spinbutton:not(.vertical) > text {
+    padding-left: 16px;
+}
+row.spin spinbutton:not(.vertical) > text {
+    padding-left: 8px;
+}
+
+/* Expressive menu, as in the app style */
+popover.menu > contents {
+    border-radius: 16px;
+    background: @m3_surface_container_low;
+}
+popover.menu modelbutton {
+    border-radius: 12px;
 }
 
 /* libadwaita's split button and spin row are built from parts */
